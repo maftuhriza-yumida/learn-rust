@@ -1,8 +1,7 @@
 # LearnRust — Dari Pemula sampai Aplikasi
 
-Jalur belajar Rust modular: 10 langkah progresif, dari dasar sampai aplikasi web. Setiap langkah memiliki:
-- `README.md` — teori, contoh kode, dan tabel perbandingan sintaks
-- `exercises/*.rs` — latihan mandiri yang dapat dijalankan langsung
+Jalur belajar Rust modular: 10 langkah progresif, dari dasar sampai aplikasi web.
+Modul 01–04 dan 09/10 punya `README.md`; 05–08 dijelaskan di `docs/HANDOVER.md`.
 
 ## Cara menjalankan
 
@@ -23,6 +22,11 @@ Atau buka setiap langkah sebagai crate tersendiri dan jalankan dengan `cargo run
 8. 08-final-project — aplikasi CLI kecil (to-do list manager)
 9. 09-advanced — playground lanjutan: polymorphism, encapsulation, extend, inheritance (composition/supertrait), newtype/typestate, interior mutability, error/iterator, modul, associated types/const generics, macros, smart pointers, generics. Semua sample std-only dan otomatis muncul di web compiler.
 10. 10-final-app — TaskBoard: API HTTP (axum) + SQLite, memakai hampir semua pendekatan dari modul 09.
+
+## Dokumentasi
+
+- [`docs/HANDOVER.md`](docs/HANDOVER.md) — handover lengkap: arsitektur, modul, playground, aplikasi, troubleshooting, checklist.
+- [`agents/learn-rust/SKILL.md`](agents/learn-rust/SKILL.md) — AI skill untuk kerja di repo (juga terdaftar sebagai `learn-rust-handover`).
 
 ## Web playground (syntax reference)
 
