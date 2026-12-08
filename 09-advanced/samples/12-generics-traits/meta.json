@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/12-generics-traits",
+  "title": "12 Generics & Traits",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Generics: blanket impl, trait bound, where",
+  "guide": {
+    "title": "Modul 09-advanced: 12 Generics & Traits",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "Blanket impl impl<T: Display> Summary for T memberi implementasi ke banyak tipe sekaligus.",
+    "Trait bound T: Ord + Copy + Into<i32> membatasi operasi yang boleh dipakai.",
+    "where clause menulis bound panjang lebih terbaca; bisa dipakai untuk tipe kompleks.",
+    "Blanket impl kuat tapi bisa konflik dengan impl spesifik (overlap) — hati-hati.",
+    "combine<T> membuktikan generic function dengan Add<Output = T>."
+  ]
+}

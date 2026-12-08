@@ -1,0 +1,20 @@
+{
+  "id": "core/5-result",
+  "title": "Result",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 05: Error Handling",
+    "steps": [
+      "Gunakan `Result<T, E>` untuk fungsi yang bisa gagal",
+      "Pakai operator `?` untuk propagasi error",
+      "Gunakan `map_err` untuk konversi error domain"
+    ]
+  },
+  "notes": [
+    "Result<T, E> = Ok(T) | Err(E) — hasil yang bisa gagal.",
+    "? — langsung kembalikan Err ke pemanggil (propagasi).",
+    "map_err — ubah tipe error.",
+    "{:?} — format debug."
+  ]
+}

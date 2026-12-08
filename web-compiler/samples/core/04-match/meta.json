@@ -1,0 +1,20 @@
+{
+  "id": "core/4-match",
+  "title": "Match",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 04: Control Flow",
+    "steps": [
+      "Gunakan `match` untuk exhaustive checking",
+      "Pakai `_` untuk default case",
+      "Match adalah ekspresi, simpan ke variabel"
+    ]
+  },
+  "notes": [
+    "match adalah ekspresi: menghasilkan nilai.",
+    "0 => ... — pola nilai literal.",
+    "_ => ... — catch-all (default).",
+    "Tidak ada fallthrough; tiap arm dicek sekali."
+  ]
+}

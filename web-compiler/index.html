@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rust Web Compiler</title>
+<title>Ferris Learn — Rust Playground</title>
 <style>
   :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9aa7b4; --accent:#58a6ff; --border:#2a3441; }
   *{box-sizing:border-box}
@@ -23,12 +23,40 @@
   #status{font-size:13px; color:var(--muted)}
   #status.ok{color:#3fb950}
   #status.err{color:#ff7b72}
-  textarea{
-    display:block; width:100%; min-height:300px; resize:vertical; padding:14px;
-    font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:#0d1117; color:#c9d1d9; tab-size:2;
+  /* ---------- code editor with syntax highlighting ---------- */
+  .code-io{
+    position:relative; margin:0; background:#0d1117; border:1px solid var(--border);
+    border-radius:10px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
   }
-  textarea:focus{outline:2px solid #1f6feb; outline-offset:-1px}
+  .code-io pre.code-highlight{
+    position:absolute; inset:0; margin:0; padding:0; overflow:auto; scrollbar-width:none;
+    font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:#c9d1d9; white-space:pre; word-wrap:normal; pointer-events:none;
+  }
+  .code-io pre.code-highlight::-webkit-scrollbar{display:none}
+  .code-io pre.code-highlight code{display:block; width:max-content; padding:14px}
+  .code-io textarea{
+    display:block; position:relative; z-index:1; width:100%; min-height:300px; height:auto;
+    margin:0; padding:14px; border:0; border-radius:0; outline:none; resize:vertical;
+    background:transparent; color:transparent; caret-color:#e6edf3; tab-size:2;
+    font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    white-space:pre; overflow:auto; scrollbar-width:none;
+  }
+  .code-io textarea::-webkit-scrollbar{display:none}
+  .code-io textarea:focus{outline:none}
+  .code-io textarea::selection{background:rgba(88,166,255,.30)}
+  .code-io:focus-within{box-shadow:0 0 0 1px #1f6feb}
+  .tok-kw{color:#ff7b72}
+  .tok-kw2{color:#79c0ff}
+  .tok-type{color:#ffa657}
+  .tok-fn{color:#d2a8ff}
+  .tok-macro{color:#79c0ff}
+  .tok-str{color:#a5d6ff}
+  .tok-char{color:#a5d6ff}
+  .tok-num{color:#79c0ff}
+  .tok-lifetime{color:#7ee787}
+  .tok-attr{color:#ffa657}
+  .tok-comment{color:#8b949e; font-style:italic}
   .panehead{margin:16px 0 6px; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px}
   #output{
     margin:0; min-height:120px; max-height:340px; overflow:auto; padding:14px;
@@ -40,36 +68,74 @@
   .hint{font-size:13px; color:var(--muted); margin-top:14px}
   .hint code{color:#ffd166}
   .wrap{max-width:1200px}
-  .layout{display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:18px; align-items:start}
+  .layout{display:grid; grid-template-columns:200px 1fr 300px; gap:20px}
   .sidebar{display:flex; flex-direction:column; gap:14px}
   .card2{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px}
   .card2 h2{margin:0 0 10px; font-size:12.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted)}
   .card2 ul{margin:0; padding-left:18px; font-size:13px; line-height:1.5}
   .card2 li{margin:6px 0}
-  .legend .kw{color:#ffd166; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#1d2530; padding:0 4px; border-radius:4px}
+    .mod-btn{text-align:left;padding:7px 10px;border:none;background:transparent;color:var(--text);border-radius:6px;font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.35}
+    .mod-btn:hover{background:var(--border)}
+    .mod-btn.active{background:var(--accent);color:#0d1117;font-weight:600}
+    .mod-group{margin:2px 0 6px}
+    .mod-group > summary{
+      list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;
+      padding:6px 8px;border-radius:6px;font-size:11.5px;font-weight:700;
+      letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+      user-select:none;outline:none
+    }
+    .mod-group > summary::-webkit-details-marker{display:none}
+    .mod-group > summary:hover{background:var(--border);color:var(--text)}
+    .mod-group > summary::before{
+      content:"\25B6";font-size:9px;transition:transform .15s ease;flex:0 0 auto
+    }
+    .mod-group[open] > summary::before{transform:rotate(90deg)}
+    .mod-group[open] > summary{color:var(--text)}
+    .mod-items{padding-left:6px;margin-top:2px;display:flex;flex-direction:column;gap:2px}
+    .mod-items .mod-btn{font-size:13px;padding:5px 8px;width:100%}
+    .mod-group > summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mod-group > summary .cnt{flex:0 0 auto;margin-left:auto;opacity:.75;font-weight:600}
+    .legend .kw{color:#ffd166; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#1d2530; padding:0 4px; border-radius:4px}
   .notes .term{color:#ffd166; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .notes b{color:var(--accent)}
-  @media (max-width:920px){ .layout{grid-template-columns:1fr} }
+  .sidebar-right{position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow-y:auto; padding-right:4px}
+  .sidebar-right::-webkit-scrollbar{width:8px}
+  .sidebar-right::-webkit-scrollbar-thumb{background:#2a3441; border-radius:4px}
+  .sidebar-right .card2:first-child{margin-top:0}
+  @media (max-width:1100px){
+    .layout{grid-template-columns:1fr}
+    .sidebar-right{position:static; max-height:60vh; overflow-y:auto; padding-right:2px; margin-top:4px}
+    .sidebar-left{position:static; max-height:28vh; overflow-y:auto; padding-right:2px; margin-bottom:12px}
+    .sidebar-left .card2{margin:0}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🦀 Rust Web Compiler</h1>
-  <p class="sub">Kompilasi &amp; jalankan Rust di browser — <code>rustc</code> di komputermu, tanpa internet.</p>
+  <h1>🦀 Ferris Learn</h1>
+    <p class="sub">Playground &amp; compiler Rust untuk belajar — <code>rustc</code> di komputermu, tanpa internet.</p>
 
   <div class="layout">
+    <aside class="sidebar sidebar-left">
+      <section class="card2">
+        <h2>Modul</h2>
+        <div id="module-list" style="display:flex; flex-direction:column; gap:4px"></div>
+      </section>
+    </aside>
     <div class="main">
       <div class="row">
-        <select id="sample" aria-label="Contoh kode"></select>
         <button id="run" class="primary">▶ Jalankan (Ctrl+Enter)</button>
         <button id="clear">Bersihkan</button>
         <span id="status">Siap.</span>
         <span id="ver" style="font-size:12.5px"></span>
       </div>
 
-      <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off">fn main() {
+      <div class="code-io">
+        <pre class="code-highlight" aria-hidden="true"><code id="codeHighlight"></code></pre>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off">fn main() {
     println!("Hello, Rust!");
 }</textarea>
+      </div>
 
       <div class="panehead">Output</div>
       <pre id="output">Klik “Jalankan” untuk melihat hasil…</pre>
@@ -80,7 +146,11 @@
       </p>
     </div>
 
-    <aside class="sidebar">
+    <aside class="sidebar sidebar-right">
+      <section class="card2" id="module-guide" style="display:none">
+        <h2 id="modTitle">Panduan</h2>
+        <div id="modContent"></div>
+      </section>
       <section class="card2">
         <h2 id="noteTitle">Penjelasan contoh</h2>
         <ul id="notes" class="notes"></ul>
@@ -109,570 +179,69 @@
       </section>
     </aside>
   </div>
-</div>
+  </div>
+  <script>
+  var SAMPLES = {};
+  var NOTES = {};
+  var MODULE_GUIDES = {};
+  var ADVANCED = {};
 
-<script>
-  var SAMPLES = {
-    "Hello World": 'fn main() {\n    println!("Hello, Rust!");\n}',
-    "Loop & Vec": 'fn main() {\n    let nilai = vec![1, 2, 3, 4, 5];\n    let total: i32 = nilai.iter().sum();\n    println!("jumlah = {total}");\n    for (i, v) in nilai.iter().enumerate() {\n        println!("[{i}] = {v}");\n    }\n}',
-    "Ownership": 'fn main() {\n    let a = String::from("rust");\n    let b = a.clone();\n    println!("{a} vs {b} (clone)");\n    let c = a;\n    println!("{c} (move)");\n}',
-    "Match": 'fn main() {\n    let n = 7;\n    let label = match n % 2 {\n        0 => "genap",\n        _ => "ganjil",\n    };\n    println!("{n} adalah {label}");\n}',
-    "Result": 'fn bagi(a: f64, b: f64) -> Result<f64, String> {\n    if b == 0.0 { Err("bagi dengan nol".to_string()) } else { Ok(a / b) }\n}\n\nfn main() {\n    println!("{:?}", bagi(10.0, 4.0));\n    println!("{:?}", bagi(1.0, 0.0));\n}'
-  };
+  // ---- syntax highlighting (Rust) ----
+  var KEYWORDS = new Set(("as break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self static struct super trait true type unsafe use where while async await").split(" "));
+  var KW2 = new Set(("self Self super crate").split(" "));
+  var TYPES = new Set(("u8 i8 u16 i16 u32 i32 u64 i64 u128 i128 usize isize f32 f64 bool char str String Vec Option Result Box Rc Arc HashMap HashSet".split(" ")));
 
-  Object.assign(SAMPLES, {
-    "Struct & impl": `#[derive(Debug)]
-struct Rect {
-    width: u32,
-    height: u32,
-}
+  function escHtml(t) {
+    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
 
-impl Rect {
-    fn new(width: u32, height: u32) -> Self {
-        Self { width, height }
+  function highlightRust(src) {
+    var re = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|('[A-Za-z_][A-Za-z0-9_]*)|(\b[0-9][0-9_]*(?:\.[0-9_]*)?(?:[eE][+-]?[0-9]+)?[a-zA-Z]*)|(#!?\[[^\]]*\])|([A-Za-z_][A-Za-z0-9_]*!?)|(\s+)|([\s\S])/g;
+    var out = "", m;
+    while ((m = re.exec(src)) !== null) {
+      if (m[1]) out += '<span class="tok tok-comment">' + escHtml(m[1]) + '</span>';
+      else if (m[2]) out += '<span class="tok tok-comment">' + escHtml(m[2]) + '</span>';
+      else if (m[3]) out += '<span class="tok tok-str">' + escHtml(m[3]) + '</span>';
+      else if (m[4]) out += '<span class="tok tok-char">' + escHtml(m[4]) + '</span>';
+      else if (m[5]) out += '<span class="tok tok-lifetime">' + escHtml(m[5]) + '</span>';
+      else if (m[6]) out += '<span class="tok tok-num">' + escHtml(m[6]) + '</span>';
+      else if (m[7]) out += '<span class="tok tok-attr">' + escHtml(m[7]) + '</span>';
+      else if (m[8]) {
+        var isMacro = m[8].slice(-1) === "!";
+        var name = isMacro ? m[8].slice(0, -1) : m[8];
+        var cls = "tok-plain";
+        if (KW2.has(name)) cls = "tok-kw2";
+        else if (KEYWORDS.has(name)) cls = "tok-kw";
+        else if (TYPES.has(name)) cls = "tok-type";
+        else if (isMacro) cls = "tok-macro";
+        else if (src[re.lastIndex] === "(") cls = "tok-fn";
+        out += '<span class="tok ' + cls + '">' + escHtml(m[8]) + '</span>';
+      }
+      else if (m[9]) out += escHtml(m[9]);
+      else out += escHtml(m[10]);
     }
+    return out;
+  }
+
+  var codeEl = document.getElementById("code");
+  var hlEl = document.getElementById("codeHighlight");
+  function updateCodeHighlight() {
+    if (!codeEl || !hlEl) return;
+    hlEl.innerHTML = highlightRust(codeEl.value) + "\n";
+  }
+  function syncCodeScroll() {
+    if (!codeEl || !hlEl) return;
+    var pre = hlEl.parentNode;
+    if (!pre) return;
+    pre.scrollTop = codeEl.scrollTop;
+    pre.scrollLeft = codeEl.scrollLeft;
+  }
+  if (codeEl) {
+    codeEl.addEventListener("input", updateCodeHighlight);
+    codeEl.addEventListener("scroll", syncCodeScroll);
+    updateCodeHighlight();
+  }
 
-    fn area(&self) -> u32 {
-        self.width * self.height
-    }
-}
-
-impl Rect {
-    fn square(size: u32) -> Self {
-        Self { width: size, height: size }
-    }
-}
-
-fn main() {
-    let r = Rect::new(10, 5);
-    let s = Rect::square(3);
-    println!("rect  = {:?}, area = {}", r, r.area());
-    println!("square= {:?}, area = {}", s, s.area());
-}`,
-    "Traits": `trait Shape {
-    fn area(&self) -> f64;
-    fn name(&self) -> String {
-        "shape".to_string()
-    }
-}
-
-struct Circle {
-    r: f64,
-}
-
-struct Square {
-    side: f64,
-}
-
-impl Shape for Circle {
-    fn area(&self) -> f64 {
-        std::f64::consts::PI * self.r * self.r
-    }
-}
-
-impl Shape for Square {
-    fn area(&self) -> f64 {
-        self.side * self.side
-    }
-
-    fn name(&self) -> String {
-        "square".to_string()
-    }
-}
-
-fn total_area<T: Shape>(items: &[T]) -> f64 {
-    items.iter().map(|s| s.area()).sum()
-}
-
-fn main() {
-    let circles = vec![Circle { r: 1.0 }, Circle { r: 2.0 }];
-    let squares = vec![Square { side: 2.0 }, Square { side: 3.0 }];
-    println!("circle area = {:.2}", circles[0].area());
-    println!("square name = {}", squares[1].name());
-    println!("total circles = {:.2}", total_area(&circles));
-    println!("total squares = {:.2}", total_area(&squares));
-}`,
-    "Trait Objects": `trait Animal {
-    fn name(&self) -> &str;
-    fn speak(&self) -> String;
-}
-
-struct Dog;
-struct Cat;
-
-impl Animal for Dog {
-    fn name(&self) -> &str {
-        "dog"
-    }
-
-    fn speak(&self) -> String {
-        "woof".to_string()
-    }
-}
-
-impl Animal for Cat {
-    fn name(&self) -> &str {
-        "cat"
-    }
-
-    fn speak(&self) -> String {
-        "meow".to_string()
-    }
-}
-
-fn main() {
-    let animals: Vec<Box<dyn Animal>> = vec![Box::new(Dog), Box::new(Cat)];
-    for a in &animals {
-        println!("{}: {}", a.name(), a.speak());
-    }
-}`,
-    "Enum Data": `enum Message {
-    Quit,
-    Move { x: i32, y: i32 },
-    Write(String),
-    Color(u8, u8, u8),
-}
-
-impl Message {
-    fn describe(&self) -> String {
-        match self {
-            Message::Quit => "quit".to_string(),
-            Message::Move { x, y } => format!("move to ({x}, {y})"),
-            Message::Write(text) => format!("write: {text}"),
-            Message::Color(r, g, b) => format!("color ({r}, {g}, {b})"),
-        }
-    }
-}
-
-fn main() {
-    let messages = vec![
-        Message::Quit,
-        Message::Move { x: 10, y: 20 },
-        Message::Write("hello".to_string()),
-        Message::Color(255, 0, 128),
-    ];
-
-    for m in &messages {
-        println!("{}", m.describe());
-    }
-}`,
-    "Pattern Matching": `struct Point {
-    x: i32,
-    y: i32,
-}
-
-fn classify(n: i32) -> &'static str {
-    match n {
-        i if i < 0 => "negatif",
-        0 => "nol",
-        1..=9 => "satu digit",
-        10..=99 => "dua digit",
-        _ => "lebih besar",
-    }
-}
-
-fn main() {
-    let pairs = [(1, "satuan"), (2, "dua")];
-    for (a, b) in pairs {
-        println!("{a} -> {b}");
-    }
-
-    let Point { x, y } = Point { x: 3, y: 4 };
-    println!("destructure = ({x}, {y})");
-
-    let value: Option<i32> = Some(7);
-    match value {
-        Some(v) if v > 5 => println!("big: {v}"),
-        Some(v) => println!("small: {v}"),
-        None => println!("none"),
-    }
-
-    match (0, 5) {
-        (0, _) => println!("first zero"),
-        (_, 0) => println!("second zero"),
-        (a, b) if a == b => println!("equal"),
-        _ => println!("other"),
-    }
-
-    let found = Some(Point { x: 5, y: 5 });
-    match found {
-        Some(Point { x, y }) if x == y => println!("diagonal ({x}, {y})"),
-        Some(Point { x, y }) => println!("point ({x}, {y})"),
-        None => println!("none"),
-    }
-
-    for n in [-5, 0, 7, 42] {
-        println!("{n} -> {}", classify(n));
-    }
-}`,
-    "Generics": `struct Stack<T> {
-    items: Vec<T>,
-}
-
-impl<T> Stack<T> {
-    fn new() -> Self {
-        Self { items: Vec::new() }
-    }
-
-    fn push(&mut self, value: T) {
-        self.items.push(value);
-    }
-
-    fn pop(&mut self) -> Option<T> {
-        self.items.pop()
-    }
-
-    fn peek(&self) -> Option<&T> {
-        self.items.last()
-    }
-
-    fn is_empty(&self) -> bool {
-        self.items.is_empty()
-    }
-}
-
-fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {
-    let mut max = list[0];
-    for v in list {
-        if *v > max {
-            max = *v;
-        }
-    }
-    max
-}
-
-fn main() {
-    let mut stack = Stack::new();
-    stack.push(10);
-    stack.push(20);
-    stack.push(30);
-    println!("peek = {:?}", stack.peek());
-    let popped = stack.pop();
-    println!("pop = {:?}, empty = {}", popped, stack.is_empty());
-
-    let numbers = [3, 1, 4, 1, 5];
-    println!("largest number = {}", largest(&numbers));
-
-    let words = ["banana", "kiwi", "apple"];
-    println!("largest word = {}", largest(&words));
-}`,
-    "Closures": `fn main() {
-    let base = 10;
-    let add_base = |x: i32| x + base;
-    let double = |x: i32| x * 2;
-
-    let mut values = vec![1, 2, 3];
-    values = values.iter().map(|&v| double(v)).collect();
-    let total: i32 = values.iter().map(|&v| add_base(v)).sum();
-
-    println!("values = {values:?}, total = {total}");
-
-    let name = String::from("Rust");
-    let greet = move || println!("salamat dari {name}");
-    greet();
-}`,
-    "Iterators": `fn main() {
-    let nums: Vec<i32> = (1..=10).collect();
-    let evens_sq: Vec<i32> = nums.iter().filter(|&&x| x % 2 == 0).map(|&x| x * x).collect();
-    let sum: i32 = nums.iter().sum();
-    let max = nums.iter().copied().max().unwrap();
-
-    let words = vec!["rust", "is", "fun"];
-    let joined = words.join(" ");
-    let lengths: Vec<usize> = words.iter().map(|w| w.len()).collect();
-
-    let flat: Vec<i32> = vec![1, 2, 3].into_iter().chain(vec![4, 5]).collect();
-
-    println!("evens_sq = {evens_sq:?}");
-    println!("sum = {sum}, max = {max}");
-    println!("joined = {joined}, lengths = {lengths:?}");
-    println!("flat = {flat:?}");
-}`,
-    "Custom Error": `use std::fmt;
-
-#[derive(Debug)]
-enum AppError {
-    Parse { value: String },
-    ZeroDivisor,
-}
-
-impl fmt::Display for AppError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            AppError::Parse { value } => write!(f, "tidak bisa parse '{value}'"),
-            AppError::ZeroDivisor => write!(f, "bagi dengan nol"),
-        }
-    }
-}
-
-impl std::error::Error for AppError {}
-
-fn parse_number(s: &str) -> Result<i32, AppError> {
-    s.trim()
-        .parse::<i32>()
-        .map_err(|_| AppError::Parse { value: s.to_string() })
-}
-
-fn divide(a: i32, b: i32) -> Result<i32, AppError> {
-    if b == 0 {
-        return Err(AppError::ZeroDivisor);
-    }
-    Ok(a / b)
-}
-
-fn run() -> Result<String, AppError> {
-    let x = parse_number("10")?;
-    let y = parse_number("0")?;
-    let z = divide(x, y)?;
-    Ok(format!("{x} / {y} = {z}"))
-}
-
-fn main() {
-    match run() {
-        Ok(msg) => println!("{msg}"),
-        Err(e) => println!("error: {e}"),
-    }
-    println!("parse '42' = {:?}", parse_number("42"));
-    println!("parse 'abc' = {:?}", parse_number("abc"));
-}`,
-    "Smart Pointers": `use std::cell::RefCell;
-use std::rc::Rc;
-
-fn main() {
-    let b = Box::new(5);
-    println!("box = {b}");
-
-    let shared = Rc::new(vec![1, 2, 3]);
-    let a = Rc::clone(&shared);
-    let c = Rc::clone(&shared);
-    println!("strong_count = {}", Rc::strong_count(&shared));
-    println!("a = {:?}, c[0] = {}", a, c[0]);
-
-    let cell = Rc::new(RefCell::new(0));
-    {
-        let mut tmp = cell.borrow_mut();
-        *tmp += 10;
-    }
-    println!("cell = {}", *cell.borrow());
-}`,
-    "Operator Overloading": `use std::ops::{Add, AddAssign, Neg};
-
-#[derive(Debug, Clone, Copy)]
-struct Vec2 {
-    x: f64,
-    y: f64,
-}
-
-impl Add for Vec2 {
-    type Output = Vec2;
-
-    fn add(self, other: Vec2) -> Vec2 {
-        Vec2 {
-            x: self.x + other.x,
-            y: self.y + other.y,
-        }
-    }
-}
-
-impl AddAssign<Vec2> for Vec2 {
-    fn add_assign(&mut self, other: Vec2) {
-        *self = *self + other;
-    }
-}
-
-impl Neg for Vec2 {
-    type Output = Vec2;
-
-    fn neg(self) -> Vec2 {
-        Vec2 {
-            x: -self.x,
-            y: -self.y,
-        }
-    }
-}
-
-fn main() {
-    let a = Vec2 { x: 1.0, y: 2.0 };
-    let b = Vec2 { x: 3.0, y: -1.0 };
-
-    let c = a + b;
-    let mut d = a;
-    d += b;
-
-    println!("a + b = {:?}", c);
-    println!("a + (-a) = {:?}", a + -a);
-    println!("d after += = {:?}", d);
-}`,
-    "Concurrency": `use std::sync::{mpsc, Arc, Mutex};
-use std::thread;
-
-fn main() {
-    let (tx, rx) = mpsc::channel();
-    for i in 0..3 {
-        let tx = tx.clone();
-        thread::spawn(move || {
-            tx.send(i * i).unwrap();
-        });
-    }
-    drop(tx);
-
-    let mut values: Vec<i32> = rx.iter().collect();
-    values.sort();
-    println!("results = {values:?}");
-
-    let counter = Arc::new(Mutex::new(0));
-    let mut handles = Vec::new();
-    for _ in 0..5 {
-        let c = Arc::clone(&counter);
-        handles.push(thread::spawn(move || {
-            let mut n = c.lock().unwrap();
-            *n += 1;
-        }));
-    }
-    for h in handles {
-        h.join().unwrap();
-    }
-    println!("counter = {}", *counter.lock().unwrap());
-}`,
-    "Lifetimes": `struct Excerpt<'a> {
-    text: &'a str,
-}
-
-impl<'a> Excerpt<'a> {
-    fn part(&self) -> &'a str {
-        &self.text[..1.min(self.text.len())]
-    }
-}
-
-fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
-    if x.len() >= y.len() {
-        x
-    } else {
-        y
-    }
-}
-
-fn main() {
-    let text = String::from("hello rust");
-    let ex = Excerpt { text: &text };
-    println!("part = {}", ex.part());
-    println!("longest = {}", longest(&text, "hi"));
-}`,
-  });
-
-  var NOTES = {
-    "Hello World": [
-      "fn main() { ... } — fungsi utama, titik masuk program.",
-      "println! — makro cetak layar; tanda ! artinya makro, bukan fungsi biasa."
-    ],
-    "Loop & Vec": [
-      "Vec<T> — vektor (array panjang bervariasi).",
-      "iter() — iterasi referensi; enumerate() — beri indeks.",
-      "for (i, v) in ... — pattern saat membongkar tuple.",
-      "println!(\"{total}\") — inline format argumen (Rust 1.58+)."
-    ],
-    "Ownership": [
-      "Setiap nilai punya tepat satu pemilik (single owner).",
-      "a.clone() — clone eksplisit (deep copy).",
-      "let c = a; — move: a tidak boleh dipakai lagi.",
-      "Compiler mencegah use-after-move sejak compile time."
-    ],
-    "Match": [
-      "match adalah ekspresi: menghasilkan nilai.",
-      "0 => ... — pola nilai literal.",
-      "_ => ... — catch-all (default).",
-      "Tidak ada fallthrough; tiap arm dicek sekali."
-    ],
-    "Result": [
-      "Result<T, E> = Ok(T) | Err(E) — hasil yang bisa gagal.",
-      "? — langsung kembalikan Err ke pemanggil (propagasi).",
-      "map_err — ubah tipe error.",
-      "{:?} — format debug."
-    ],
-    "Struct & impl": [
-      "struct — tipe data dengan field bernama.",
-      "impl — blok metode; fn new() tanpa self = associated function.",
-      "&self = borrow immutable, &mut self = mutable, self = ambil kepemilikan.",
-      "Dua blok impl digabung compiler; #[derive(Debug)] menambah {:?}."
-    ],
-    "Traits": [
-      "trait — kontrak daftar metode.",
-      "impl Shape for Circle — implement trait untuk tipe.",
-      "Method dengan body = default, boleh ditimpa.",
-      "T: Shape — trait bound; dispatch statis (teroptimasi)."
-    ],
-    "Trait Objects": [
-      "dyn Animal — trait object: banyak tipe dalam satu vektor.",
-      "Box<dyn Animal> — trait object di heap, ukuran pasti.",
-      "Dispatch dinamis (runtime) vs generic (compile time).",
-      "a.name() — auto-deref dari &Box<dyn Animal>."
-    ],
-    "Enum Data": [
-      "Varian enum bisa membawa data: tuple (Color) atau struct (Move).",
-      "Quit — unit variant (tanpa data).",
-      "match harus exhaustive: semua varian dicakup.",
-      "match self dengan &self — cocokkan tanpa memindahkan."
-    ],
-    "Pattern Matching": [
-      "let Point { x, y } = p; — destructuring struct.",
-      "i if i < 0 => — guard (pola plus kondisi).",
-      "1..=9 — range pattern inklusif.",
-      "(0, _) — _ = nilai tidak peduli.",
-      "Some(Point { x, y }) if x == y — pola bertingkat + guard.",
-      "for (a, b) in pairs — array di-iterasi by value (edition 2021)."
-    ],
-    "Generics": [
-      "struct Stack<T> — tipe parameter.",
-      "impl<T> Stack<T> — impl untuk semua T.",
-      "T: PartialOrd + Copy — batas trait (butuh operator >).",
-      "&[T] — slice, diterima array maupun Vec."
-    ],
-    "Closures": [
-      "|x: i32| x * 2 — closure literal.",
-      "Capture otomatis variabel luar (base).",
-      "move || — pindahkan nilai captured ke closure.",
-      "map/collect — closure sebagai fungsi transformasi."
-    ],
-    "Iterators": [
-      "iter() = &, iter_mut() = &mut, into_iter() = nilai.",
-      "filter -> map -> collect: lazy, dihitung saat collect.",
-      "sum / max / unwrap — konsumen iterator.",
-      "chain — gabung dua iterator; join(\" \") — rangkas string."
-    ],
-    "Custom Error": [
-      "enum AppError — tipe error sendiri.",
-      "impl Display — menentukan pesan {e}.",
-      "impl Error — integrasi dengan ? dan Box<dyn Error>.",
-      "? di fungsi Result — kembalikan Err otomatis.",
-      "map_err — ubah error std jadi error domain."
-    ],
-    "Smart Pointers": [
-      "Box<T> — kepemilikan di heap, ukuran pasti.",
-      "Rc<T> — reference counting, banyak pemilik (single-thread).",
-      "Rc::strong_count — jumlah pemilik.",
-      "RefCell<T> — borrow dicek saat runtime (borrow_mut/borrow).",
-      "Rc<RefCell<T>> — shared mutable, hati-hati borrow runtime."
-    ],
-    "Operator Overloading": [
-      "impl Add for Vec2 — operator +.",
-      "type Output = Vec2 — tipe hasil operator.",
-      "AddAssign — operator +=; Neg — unary -.",
-      "#[derive(Clone, Copy)] — salinan otomatis (nilai)."
-    ],
-    "Concurrency": [
-      "thread::spawn — thread baru dengan closure.",
-      "mpsc::channel — multi-producer, single-consumer.",
-      "tx.clone() — banyak producer; drop(tx) tutup sender.",
-      "Arc<Mutex<T>> — state aman antar-thread; lock() untuk akses.",
-      "join() — tunggu thread selesai."
-    ],
-    "Lifetimes": [
-      "&'a str — referensi dengan lifetime 'a.",
-      "struct Excerpt<'a> menyimpan referensi; lifetime harus cukup lama.",
-      "fn longest<'a>(x: &'a str, y: &'a str) -> &'a str — hasil tidak lebih lama dari input terpendek.",
-      "Mencegah referensi ke data yang sudah hilang."
-    ]
-  };
 
   function renderNotes(name) {
     var title = document.getElementById("noteTitle");
@@ -688,49 +257,126 @@ fn main() {
   }
 
   var code = document.getElementById("code");
-  var out = document.getElementById("output");
-  var statusEl = document.getElementById("status");
-  var ver = document.getElementById("ver");
-  var sample = document.getElementById("sample");
+    var out = document.getElementById("output");
+    var statusEl = document.getElementById("status");
+    var ver = document.getElementById("ver");
 
-  Object.keys(SAMPLES).forEach(function (name) {
-    var o = document.createElement("option");
-    o.value = name;
-    o.textContent = name;
-    sample.appendChild(o);
-  });
+    function loadSample(name) {
+      if (!SAMPLES[name]) return;
+      code.value = SAMPLES[name];
+      updateCodeHighlight();
+      statusEl.textContent = "Contoh dimuat.";
+      statusEl.className = "";
+      renderNotes(name);
+      updateGuide(name);
+      var buttons = document.querySelectorAll(".mod-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        if (buttons[i].textContent === name) {
+          buttons[i].classList.add("active");
+          // buka grup yang memuat contoh ini agar item aktif selalu terlihat
+          var group = buttons[i].closest("details.mod-group");
+          if (group) group.open = true;
+        } else {
+          buttons[i].classList.remove("active");
+        }
+      }
+    }
 
-  renderNotes(sample.options[0].value);
-
-  fetch("/samples/09")
-    .then(function (response) { return response.json(); })
-    .then(function (data) {
-      (data.samples || []).forEach(function (entry) {
-        SAMPLES[entry.name] = entry.code;
-        NOTES[entry.name] = entry.notes;
-      });
-      var keep = sample.value;
-      sample.textContent = "";
-      Object.keys(SAMPLES).forEach(function (name) {
-        var option = document.createElement("option");
-        option.value = name;
-        option.textContent = name;
-        sample.appendChild(option);
-      });
-      sample.value = keep;
-      if (!sample.value) sample.value = Object.keys(SAMPLES)[0];
-      renderNotes(sample.value);
-    })
-    .catch(function () {
-      // Playground tetap berjalan dengan sample tertanam di index.html
+  var moduleList = document.getElementById("module-list");
+  function makeGroup(title, names, open) {
+    var d = document.createElement("details");
+    d.className = "mod-group";
+    d.open = open;
+    var summary = document.createElement("summary");
+    summary.textContent = title;
+    var cnt = document.createElement("span");
+    cnt.className = "cnt";
+    cnt.textContent = "(" + names.length + ")";
+    summary.appendChild(cnt);
+    summary.setAttribute("aria-label", title + ", " + names.length + " item");
+    d.appendChild(summary);
+    var wrap = document.createElement("div");
+    wrap.className = "mod-items";
+    names.forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mod-btn";
+      b.textContent = name;
+      b.addEventListener("click", function () { loadSample(name); });
+      wrap.appendChild(b);
     });
+    d.appendChild(wrap);
+    // keyboard: Enter/Space di summary memuat ulang state browser, tapi kita
+    // pasang eksplisit supaya konsisten lintas browser
+    summary.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        d.open = !d.open;
+      }
+    });
+    return d;
+  }
 
-  sample.addEventListener("change", function () {
-    code.value = SAMPLES[sample.value];
-    statusEl.textContent = "Contoh dimuat.";
-    statusEl.className = "";
-    renderNotes(sample.value);
-  });
+  function buildModuleList(preferred) {
+    var wasOpen = [].map.call(moduleList.querySelectorAll("details"), function (d) { return d.open; });
+    moduleList.textContent = "";
+    var names = Object.keys(SAMPLES);
+    var sample = names.filter(function (n) { return !ADVANCED[n]; });
+    var mod = names.filter(function (n) { return ADVANCED[n]; });
+    var activeName = preferred || (document.querySelector(".mod-btn.active") || {}).textContent;
+    var sampleGroup = makeGroup("Sample", sample, true);
+    var modGroup = makeGroup("Modul 09", mod, false);
+    modGroup.querySelector("summary").title = "Modul 09-advanced (" + mod.length + " sample)";
+    if (wasOpen.length > 1) {
+      // pertahankan status open/closed dari render sebelumnya
+      if (wasOpen[0] !== undefined) sampleGroup.open = wasOpen[0];
+      if (wasOpen[1] !== undefined) modGroup.open = wasOpen[1];
+    } else if (activeName) {
+      // load pertama: buka grup yang memuat contoh aktif
+      if (mod.indexOf(activeName) !== -1) modGroup.open = true;
+    }
+    if (sample.length) moduleList.appendChild(sampleGroup);
+    if (mod.length) moduleList.appendChild(modGroup);
+  }
+  async function loadSamples() {
+    try {
+      var res = await fetch("/api/samples");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      var list = data.samples || [];
+      list.forEach(function (s) {
+        SAMPLES[s.title] = s.code || "";
+        NOTES[s.title] = s.notes || [];
+        if (s.guide && s.guide.title) MODULE_GUIDES[s.title] = s.guide;
+        if (s.group === "modul-09") ADVANCED[s.title] = true;
+      });
+      buildModuleList(null);
+      if (list.length) loadSample(list[0].title);
+      else setStatus("Tidak ada sample.", "err");
+    } catch (err) {
+      setStatus("Gagal memuat sample: " + err.message, "err");
+    }
+  }
+
+  loadSamples();
+
+  function updateGuide(name) {
+    var g = document.getElementById("module-guide");
+    var title = document.getElementById("modTitle");
+    var content = document.getElementById("modContent");
+    var data = MODULE_GUIDES[name];
+    if (data) {
+      g.style.display = "block";
+      title.textContent = data.title;
+      content.innerHTML = "<ol>" +    data.steps.map(s => "<li>"+s.replace(/^\d+\.\s+/, "")+"</li>").join("") + "</ol>";
+    } else if (NOTES[name] && NOTES[name].length) {
+      g.style.display = "block";
+      title.textContent = "Modul 09-advanced: " + name;
+      content.innerHTML = "<ol><li>Baca urutan penjelasan di panel Penjelasan</li><li>Coba ubah nilai literal lalu jalankan ulang</li><li>Perhatikan output yang berubah</li></ol>";
+    } else {
+      g.style.display = "none";
+    }
+  }
 
   function setStatus(msg, cls) {
     statusEl.textContent = msg;
@@ -775,6 +421,7 @@ fn main() {
   document.getElementById("run").addEventListener("click", run);
   document.getElementById("clear").addEventListener("click", function () {
     code.value = "";
+    updateCodeHighlight();
     out.textContent = "";
     out.classList.remove("err");
     setStatus("Siap.");

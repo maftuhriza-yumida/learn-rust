@@ -1,0 +1,20 @@
+{
+  "id": "core/2-loop-vec",
+  "title": "Loop & Vec",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 02: Koleksi & Loop",
+    "steps": [
+      "Pahami `Vec<T>` di heap",
+      "Gunakan `iter()` untuk akses immutable",
+      "Gunakan `enumerate()` untuk mendapatkan index & value"
+    ]
+  },
+  "notes": [
+    "Vec<T> — vektor (array panjang bervariasi).",
+    "iter() — iterasi referensi; enumerate() — beri indeks.",
+    "for (i, v) in ... — pattern saat membongkar tuple.",
+    "println!(\"{total}\") — inline format argumen (Rust 1.58+)."
+  ]
+}

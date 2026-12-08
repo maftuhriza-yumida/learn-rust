@@ -1,4 +1,4 @@
-// Web compiler Rust lokal: editor di browser -> rustc -> jalankan exe.
+// Ferris Learn: editor di browser -> rustc -> jalankan exe.
 // Jalankan: node server.js  (port 7878, hanya 127.0.0.1)
 const http = require("http");
 const fs = require("fs");
@@ -6,24 +6,49 @@ const path = require("path");
 const os = require("os");
 const { spawnSync } = require("child_process");
 
-const PORT = 7878;
+const PORT = process.env.PORT || 7878;
 const INDEX = path.join(__dirname, "index.html");
-const SAMPLES_DIR = path.join(__dirname, "..", "09-advanced", "samples");
+// Sumber sample: inti (di web compiler) + modul 09-advanced.
+// Tiap sample adalah folder berisi main.rs + meta.json.
+const SAMPLE_ROOTS = [
+  { dir: path.join(__dirname, "samples", "core"), group: "core", groupLabel: "Sample" },
+  { dir: path.join(__dirname, "..", "09-advanced", "samples"), group: "modul-09", groupLabel: "Modul 09" },
+];
 
-function loadAdvancedSamples() {
-  try {
-    const entries = JSON.parse(
-      fs.readFileSync(path.join(SAMPLES_DIR, "notes.json"), "utf8"),
-    );
-    return entries.map((entry) => ({
-      name: entry.name,
-      title: entry.title,
-      code: fs.readFileSync(path.join(SAMPLES_DIR, entry.file), "utf8"),
-      notes: entry.notes,
-    }));
-  } catch (error) {
-    throw new Error(`gagal memuat sample 09-advanced: ${error.message}`);
+function loadSamples() {
+  const samples = [];
+  for (const root of SAMPLE_ROOTS) {
+    if (!fs.existsSync(root.dir)) continue;
+    const dirs = fs.readdirSync(root.dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+      .sort();
+
+    for (const dirName of dirs) {
+      const dir = path.join(root.dir, dirName);
+      const codePath = path.join(dir, "main.rs");
+      const metaPath = path.join(dir, "meta.json");
+      if (!fs.existsSync(codePath) || !fs.existsSync(metaPath)) {
+        throw new Error(
+          `sample tidak lengkap: ${path.relative(process.cwd(), dir)} (butuh main.rs + meta.json)`,
+        );
+      }
+      const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+      if (!meta.title) throw new Error(`meta.json tanpa title: ${path.relative(process.cwd(), metaPath)}`);
+
+      samples.push({
+        id: meta.id || dirName,
+        title: meta.title,
+        group: root.group,
+        groupLabel: root.groupLabel,
+        topic: meta.topic || "",
+        code: fs.readFileSync(codePath, "utf8"),
+        notes: Array.isArray(meta.notes) ? meta.notes : [],
+        guide: meta.guide || null,
+      });
+    }
   }
+  return samples;
 }
 
 function findRustc() {
@@ -105,14 +130,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (req.method === "GET" && req.url === "/samples/09") {
-    try {
-      send(200, { samples: loadAdvancedSamples() });
-    } catch (error) {
-      send(500, { error: error.message });
+  if (req.method === "GET" && req.url === "/api/samples") {
+      try {
+        send(200, { samples: loadSamples() });
+      } catch (error) {
+        send(500, { error: error.message });
+      }
+      return;
     }
-    return;
-  }
 
   if (req.method === "POST" && req.url === "/run") {
     let body = "";
@@ -142,6 +167,6 @@ server.on("error", (e) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Web compiler Rust: http://localhost:${PORT}`);
+  console.log(`Ferris Learn: http://localhost:${PORT}`);
   console.log(RUSTC ? `rustc: ${RUSTC}` : "rustc: TIDAK DITEMUKAN (set RUSTC=...)\nSet RUSTC=C:\\path\\to\\rustc.exe");
 });

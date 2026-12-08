@@ -1,0 +1,20 @@
+{
+  "id": "core/7-traits",
+  "title": "Traits",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 07: Abstraksi (Trait)",
+    "steps": [
+      "Definisikan kontrak perilaku di `trait`",
+      "`impl Trait for Type` untuk implementasi",
+      "Gunakan generic bound `T: Trait`"
+    ]
+  },
+  "notes": [
+    "trait — kontrak daftar metode.",
+    "impl Shape for Circle — implement trait untuk tipe.",
+    "Method dengan body = default, boleh ditimpa.",
+    "T: Shape — trait bound; dispatch statis (teroptimasi)."
+  ]
+}

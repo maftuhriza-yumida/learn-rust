@@ -1,0 +1,20 @@
+{
+  "id": "core/6-struct-impl",
+  "title": "Struct & impl",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 06: Data Structures",
+    "steps": [
+      "Definisikan `struct` dengan field",
+      "Buat blok `impl` untuk metode",
+      "Gunakan `&self` untuk read-only, `&mut self` untuk modifikasi"
+    ]
+  },
+  "notes": [
+    "struct — tipe data dengan field bernama.",
+    "impl — blok metode; fn new() tanpa self = associated function.",
+    "&self = borrow immutable, &mut self = mutable, self = ambil kepemilikan.",
+    "Dua blok impl digabung compiler; #[derive(Debug)] menambah {:?}."
+  ]
+}

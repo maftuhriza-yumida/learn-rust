@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/05-newtype-typestate",
+  "title": "05 Newtype & Typestate",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Newtype + typestate: bungkus dan jaga state",
+  "guide": {
+    "title": "Modul 09-advanced: 05 Newtype & Typestate",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "Newtype struct Nilai(u32) mencegah salah tipe dan bisa menambah metode (mis. TaskId).",
+    "Typestate: state (New, Valid) dinyatakan oleh tipe generik, jadi urutan operasi dicek compile time.",
+    "Metode consume self (validate) dan menghasilkan tipe state berikutnya.",
+    "Invalid data tidak bisa dibangun: validasi terjadi sebelum tipe Valid ada.",
+    "PhantomData menyatakan state tanpa menyimpan data di memori."
+  ]
+}

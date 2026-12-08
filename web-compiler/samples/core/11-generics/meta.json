@@ -1,0 +1,20 @@
+{
+  "id": "core/11-generics",
+  "title": "Generics",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 11: Generics",
+    "steps": [
+      "Definisikan `struct<T>`",
+      "Gunakan trait bounds untuk batasi tipe",
+      "`impl<T>` untuk implementasi generik"
+    ]
+  },
+  "notes": [
+    "struct Stack<T> — tipe parameter.",
+    "impl<T> Stack<T> — impl untuk semua T.",
+    "T: PartialOrd + Copy — batas trait (butuh operator >).",
+    "&[T] — slice, diterima array maupun Vec."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "core/9-enum-data",
+  "title": "Enum Data",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 09: Data-carrying Enums",
+    "steps": [
+      "Gunakan enum varian untuk model domain",
+      "Destructure data di dalam `match`",
+      "Gunakan `impl` untuk logika bisnis enum"
+    ]
+  },
+  "notes": [
+    "Varian enum bisa membawa data: tuple (Color) atau struct (Move).",
+    "Quit — unit variant (tanpa data).",
+    "match harus exhaustive: semua varian dicakup.",
+    "match self dengan &self — cocokkan tanpa memindahkan."
+  ]
+}

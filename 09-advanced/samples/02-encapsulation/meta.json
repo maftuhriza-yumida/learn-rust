@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/02-encapsulation",
+  "title": "02 Encapsulation",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Encapsulation: modul, field privat, sealed trait",
+  "guide": {
+    "title": "Modul 09-advanced: 02 Encapsulation",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "Rust privat by default: item dan field hanya bisa diakses modulnya (dan anak modul).",
+    "pub membuka ke luar modul; pub(crate) terbatas crate; tidak ada protected.",
+    "Sealed trait (mod privat + trait pub) mencegah crate lain mengimplement trait.",
+    "Field private + constructor/metode pub = pola getter/setter dan invarian terjaga.",
+    "Tipe privat bisa disembunyikan di balik fungsi pub (secret_demo)."
+  ]
+}

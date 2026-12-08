@@ -1,0 +1,20 @@
+{
+  "id": "core/8-trait-objects",
+  "title": "Trait Objects",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 08: Dynamic Dispatch",
+    "steps": [
+      "Gunakan `dyn Trait` untuk polimorfisme runtime",
+      "Selalu bungkus dengan `Box<dyn Trait>` atau referensi",
+      "Cocok untuk koleksi heterogen"
+    ]
+  },
+  "notes": [
+    "dyn Animal — trait object: banyak tipe dalam satu vektor.",
+    "Box<dyn Animal> — trait object di heap, ukuran pasti.",
+    "Dispatch dinamis (runtime) vs generic (compile time).",
+    "a.name() — auto-deref dari &Box<dyn Animal>."
+  ]
+}

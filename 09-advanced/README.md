@@ -5,8 +5,10 @@ dependency, polymorphism, package, encapsulation, extend, dan inheritance (plus
 pola yang dipakai di aplikasi akhir).
 
 Semua sample di `samples/` **std-only**, jadi bisa dijalankan langsung di web compiler
-(`/run` memanggil `rustc`) tanpa crate. Sampel 09 dimuat otomatis oleh server lewat
-`GET /samples/09`; nomor urut 01–12 tambah daftar dropdown.
+(`/run` memanggil `rustc`) tanpa crate. Tiap sample adalah folder berisi `main.rs` +
+`meta.json`. Server membaca kedua root sample (`web-compiler/samples/core` dan
+`09-advanced/samples`) dan menyajikan `/api/samples`; 12 sample ini muncul sebagai
+grup `Modul 09`.
 
 ## Peta istilah → Rust
 
@@ -27,25 +29,25 @@ Semua sample di `samples/` **std-only**, jadi bisa dijalankan langsung di web co
 
 | File | Topik | Yang dipelajari |
 | :--- | :--- | :--- |
-| `01-polymorphism.rs` | polymorphism | generic statis vs `dyn` vs enum tertutup |
-| `02-encapsulation.rs` | encapsulation | field privat, modul, sealed trait |
-| `03-extend.rs` | extend | extension trait untuk `str`/`i32`, `From`/`Into` |
-| `04-inheritance-composition.rs` | inheritance | composition + supertrait + enum |
-| `05-newtype-typestate.rs` | newtype/typestate | `TaskId`, state `New`→`Valid` di level tipe |
-| `06-interior-mutability.rs` | interior mutability | `Cell`, `RefCell`, `Rc<RefCell>`, `Arc<Mutex>` |
-| `07-errors-iterators.rs` | error + iterator | error custom, `?`, `let-else`, filter/map/fold |
-| `08-modules-include.rs` | include | modul inline, `pub use`, `use`, private module |
-| `09-associated-types-const-generics.rs` | generics | associated type + const generics |
-| `10-macros.rs` | macros | `macro_rules!`, repetition, `stringify!` |
-| `11-smart-pointers-deep.rs` | smart pointers | `Arc`, `Cow`, `Deref` |
-| `12-generics-traits.rs` | generics | blanket impl, trait bound, `where` |
+| `01-polymorphism/main.rs` | polymorphism | generic statis vs `dyn` vs enum tertutup |
+| `02-encapsulation/main.rs` | encapsulation | field privat, modul, sealed trait |
+| `03-extend/main.rs` | extend | extension trait untuk `str`/`i32`, `From`/`Into` |
+| `04-inheritance-composition/main.rs` | inheritance | composition + supertrait + enum |
+| `05-newtype-typestate/main.rs` | newtype/typestate | `TaskId`, state `New`→`Valid` di level tipe |
+| `06-interior-mutability/main.rs` | interior mutability | `Cell`, `RefCell`, `Rc<RefCell>`, `Arc<Mutex>` |
+| `07-errors-iterators/main.rs` | error + iterator | error custom, `?`, `let-else`, filter/map/fold |
+| `08-modules-include/main.rs` | include | modul inline, `pub use`, `use`, private module |
+| `09-associated-types-const-generics/main.rs` | generics | associated type + const generics |
+| `10-macros/main.rs` | macros | `macro_rules!`, repetition, `stringify!` |
+| `11-smart-pointers-deep/main.rs` | smart pointers | `Arc`, `Cow`, `Deref` |
+| `12-generics-traits/main.rs` | generics | blanket impl, trait bound, `where` |
 
 ## Menjalankan
 
 Dari root repo:
 
 ```bat
-rustc --edition 2021 -O 09-advanced\samples\01-polymorphism.rs -o /tmp/01.exe
+rustc --edition 2021 -O 09-advanced\samples\01-polymorphism\main.rs -o /tmp/01.exe
 /tmp/01.exe
 ```
 

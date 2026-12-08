@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/11-smart-pointers-deep",
+  "title": "11 Smart Pointers Deep",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Smart pointer lanjutan: Arc, Cow, Deref",
+  "guide": {
+    "title": "Modul 09-advanced: 11 Smart Pointers Deep",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "Arc<T> = atomic reference counting untuk pemilikan bersama multi-thread; clone naikkan count.",
+    "Cow<T> = Clone-on-Write: Borrowed kalau tidak perlu clone, Owned setelah modifikasi.",
+    "Deref menerjemahkan *x ke target; meniru pointeur (Box, String, Rc).",
+    "Deref tidak membuat inheritance; hati-hati ambiguitas metode.",
+    "Arc strong count menunjukkan jumlah pemilik saat ini."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "core/15-smart-pointers",
+  "title": "Smart Pointers",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 15: Memory Safety",
+    "steps": [
+      "`Box` untuk alokasi heap",
+      "`Rc` untuk shared ownership",
+      "`RefCell` untuk interior mutability"
+    ]
+  },
+  "notes": [
+    "Box<T> — kepemilikan di heap, ukuran pasti.",
+    "Rc<T> — reference counting, banyak pemilik (single-thread).",
+    "Rc::strong_count — jumlah pemilik.",
+    "RefCell<T> — borrow dicek saat runtime (borrow_mut/borrow).",
+    "Rc<RefCell<T>> — shared mutable, hati-hati borrow runtime."
+  ]
+}

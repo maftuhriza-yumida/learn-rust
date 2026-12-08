@@ -1,0 +1,20 @@
+{
+  "id": "core/3-ownership",
+  "title": "Ownership",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 03: Ownership",
+    "steps": [
+      "Ingat: data punya satu owner",
+      "Gunakan `clone()` untuk deep copy",
+      "Perhatikan aturan Move saat assign"
+    ]
+  },
+  "notes": [
+    "Setiap nilai punya tepat satu pemilik (single owner).",
+    "a.clone() — clone eksplisit (deep copy).",
+    "let c = a; — move: a tidak boleh dipakai lagi.",
+    "Compiler mencegah use-after-move sejak compile time."
+  ]
+}

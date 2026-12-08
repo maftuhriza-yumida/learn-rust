@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/06-interior-mutability",
+  "title": "06 Interior Mutability",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Interior mutability: Cell, RefCell, Arc<Mutex>",
+  "guide": {
+    "title": "Modul 09-advanced: 06 Interior Mutability",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "Cell: nilai Copy, mutabilitas di dalam nilai tanpa &mut (get/set).",
+    "RefCell: borrow dicek saat runtime (borrow/borrow_mut); panic kalau borrow bentrok.",
+    "Rc<RefCell<T>>: banyak pemilik single-thread dengan mutable bersama (hindari Rc cycle dengan Weak).",
+    "Arc<Mutex<T>>: shared multi-thread; lock() memberi akses terbatas.",
+    "Aturan compile time ( &mut eksklusif ) digeser ke runtime; gunakan sesuai kebutuhan."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "core/1-hello-world",
+  "title": "Hello World",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 01: Dasar Rust",
+    "steps": [
+      "Pastikan rustup terinstal (`rustc --version`)",
+      "Jalankan `cargo new hello`",
+      "Edit `src/main.rs`",
+      "Jalankan `cargo run`"
+    ]
+  },
+  "notes": [
+    "fn main() { ... } — fungsi utama, titik masuk program.",
+    "println! — makro cetak layar; tanda ! artinya makro, bukan fungsi biasa."
+  ]
+}

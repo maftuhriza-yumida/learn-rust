@@ -20,7 +20,7 @@ Atau buka setiap langkah sebagai crate tersendiri dan jalankan dengan `cargo run
 6. 06-concurrency — thread, channel, Arc<Mutex>, async intro
 7. 07-io-cli-app — file I/O, clap, logging, config
 8. 08-final-project — aplikasi CLI kecil (to-do list manager)
-9. 09-advanced — playground lanjutan: polymorphism, encapsulation, extend, inheritance (composition/supertrait), newtype/typestate, interior mutability, error/iterator, modul, associated types/const generics, macros, smart pointers, generics. Semua sample std-only dan otomatis muncul di web compiler.
+9. 09-advanced — playground lanjutan: polymorphism, encapsulation, extend, inheritance (composition/supertrait), newtype/typestate, interior mutability, error/iterator, modul, associated types/const generics, macros, smart pointers, generics. Semua sample std-only dan otomatis muncul di Ferris Learn.
 10. 10-final-app — TaskBoard: API HTTP (axum) + SQLite, memakai hampir semua pendekatan dari modul 09.
 
 ## Dokumentasi
@@ -28,7 +28,7 @@ Atau buka setiap langkah sebagai crate tersendiri dan jalankan dengan `cargo run
 - [`docs/HANDOVER.md`](docs/HANDOVER.md) — handover lengkap: arsitektur, modul, playground, aplikasi, troubleshooting, checklist.
 - [`agents/learn-rust/SKILL.md`](agents/learn-rust/SKILL.md) — AI skill untuk kerja di repo (juga terdaftar sebagai `learn-rust-handover`).
 
-## Web playground (syntax reference)
+## Ferris Learn (playground Rust)
 
 ```bat
 cd web-compiler
@@ -36,10 +36,12 @@ node server.js
 ```
 
 Buka `http://localhost:7878/`. Server menjalankan `rustc` lokal (127.0.0.1).
-Contoh 01–18 tertanam di `web-compiler/index.html`; contoh 09–12 dimuat dari
-`09-advanced/samples` lewat `GET /samples/09` (kode + penjelasan). Playground
-tidak memakai crate, jadi sample 09 harus std-only. Konsep yang butuh crate
-(framework, database, dependency, package/library utuh) dipraktikkan di `10-final-app`.
+Satu sample = satu folder `main.rs` + `meta.json`: 18 contoh inti di
+`web-compiler/samples/core/` dan 12 contoh modul 09 di `09-advanced/samples/`.
+Server membaca keduanya dan menyajikan `/api/samples` (satu fetch, tanpa data
+tertanam di HTML). Playground tidak memakai crate, jadi semua sample harus
+std-only. Konsep yang butuh crate (framework, database, dependency, package/
+library utuh) dipraktikkan di `10-final-app`.
 
 ## Menjalankan modul 10 (aplikasi)
 

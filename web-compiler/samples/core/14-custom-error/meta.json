@@ -1,0 +1,21 @@
+{
+  "id": "core/14-custom-error",
+  "title": "Custom Error",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 14: Error Domain",
+    "steps": [
+      "Implementasikan `std::fmt::Display` untuk error",
+      "Implementasikan trait `std::error::Error`",
+      "Bungkus error bawaan ke enum kustom"
+    ]
+  },
+  "notes": [
+    "enum AppError — tipe error sendiri.",
+    "impl Display — menentukan pesan {e}.",
+    "impl Error — integrasi dengan ? dan Box<dyn Error>.",
+    "? di fungsi Result — kembalikan Err otomatis.",
+    "map_err — ubah error std jadi error domain."
+  ]
+}

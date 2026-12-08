@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/07-errors-iterators",
+  "title": "07 Errors & Iterators",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Error custom + iterator pipeline",
+  "guide": {
+    "title": "Modul 09-advanced: 07 Errors & Iterators",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "enum error sendiri + impl Display + impl Error agar bisa pakai ? dan Box<dyn Error>.",
+    "map_err mengubah error std (ParseIntError) menjadi error domain.",
+    "? propagasi Err otomatis; let-else untuk Option dengan early return.",
+    "filter -> map -> collect lazy; fold untuk akumulator; find untuk elemen pertama.",
+    "matches! untuk uji pola singkat tanpa match besar."
+  ]
+}

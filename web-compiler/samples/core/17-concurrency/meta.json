@@ -1,0 +1,21 @@
+{
+  "id": "core/17-concurrency",
+  "title": "Concurrency",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 17: Multi-threading",
+    "steps": [
+      "`thread::spawn` untuk task paralel",
+      "`mpsc::channel` untuk pesan antar thread",
+      "`Arc<Mutex<T>>` untuk shared state"
+    ]
+  },
+  "notes": [
+    "thread::spawn — thread baru dengan closure.",
+    "mpsc::channel — multi-producer, single-consumer.",
+    "tx.clone() — banyak producer; drop(tx) tutup sender.",
+    "Arc<Mutex<T>> — state aman antar-thread; lock() untuk akses.",
+    "join() — tunggu thread selesai."
+  ]
+}

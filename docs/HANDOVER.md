@@ -62,7 +62,7 @@ Untuk bash/MSYS:
 export PATH="/c/Users/Engineer/.cargo/bin:$PATH"
 ```
 
-### Playground web
+### Ferris Learn (playground web)
 
 ```bat
 cd web-compiler
@@ -70,7 +70,8 @@ node server.js
 ```
 
 Buka `http://127.0.0.1:7878/`. Server hanya bind `127.0.0.1`, menjalankan `rustc`
-lokal, dan memuat 30 sample (18 tertanam + 12 dari `09-advanced/samples`).
+lokal, dan memuat 30 sample dari `/api/samples` (18 di `web-compiler/samples/core`
+dan 12 di `09-advanced/samples`).
 
 ### Aplikasi 10
 
@@ -102,12 +103,12 @@ Root Cargo workspace berisi 01–08. `09-advanced` tidak punya Cargo project
 ### Sample 09
 
 ```bat
-rustc --edition 2021 -O 09-advanced/samples/01-polymorphism.rs -o target/01.exe
+rustc --edition 2021 -O 09-advanced/samples/01-polymorphism/main.rs -o target/01.exe
 target\01.exe
 ```
 
 Atau pilih sample di playground lalu tekan Run. Playground tidak memakai crate,
-jadi sample 09 harus std-only, tanpa `stdin`, dan selesai cepat.
+jadi semua sample harus std-only, tanpa `stdin`, dan selesai cepat.
 
 ## 3. Peta repo
 
@@ -121,7 +122,7 @@ LearnRust/
 ├─ 06-concurrency/              # thread, channel, Arc<Mutex>, async intro
 ├─ 07-io-cli-app/               # file I/O, clap, logging, config
 ├─ 08-final-project/            # CLI to-do (clap + serde + chrono + uuid), JSON
-├─ 09-advanced/                 # 12 sample std-only + README + notes.json
+├─ 09-advanced/                 # 12 sample std-only (folder per sample: main.rs + meta.json) + README
 ├─ 10-final-app/                # TaskBoard: axum + rusqlite, lib + bin + tests
 ├─ web-compiler/                # server Node + editor + runner rustc
 ├─ shared/                      # run_exercise.sh, compile.sh
@@ -167,27 +168,31 @@ Catatan dokumentasi modul:
 
 - `web-compiler/server.js`: HTTP statis untuk `index.html`, endpoint `/run`
   (menulis kode ke temp, memanggil `rustc --edition 2021 -O`, menjalankan exe
-  dengan batas 5 detik), `/version`, dan `/samples/09`.
-- `/samples/09` membaca `09-advanced/samples/notes.json` dan setiap file `.rs`
-  yang dirujuk, lalu mengembalikan `{ name, title, code, notes }`.
-- `web-compiler/index.html`: 18 sample/notes tertanam di JS (`SAMPLES`, `NOTES`);
-  setelah load, fetch `/samples/09`, merge, rebuild dropdown, dan render notes.
-  Total: 30 sample.
+  dengan batas 5 detik), `version`, dan `/api/samples`.
+- `/api/samples` membaca dua root sample: `web-compiler/samples/core/` (18)
+  dan `09-advanced/samples/` (12). Tiap sample adalah folder `main.rs` +
+  `meta.json`; server mengembalikan { id, title, group, groupLabel, topic, code, notes, guide }.
+- `web-compiler/index.html`: UI saja, tanpa data tertanam. Satu fetch
+  `/api/samples`, lalu isi `SAMPLES`/`NOTES`/`MODULE_GUIDES`/`ADVANCED`,
+  rebuild grup, dan render notes. Total: 30 sample.
 - Server membatasi output/waktu dan hanya bind loopback. Kode yang dijalankan adalah
   kode pengguna/trusted; jangan exposed ke internet.
 
 ### Menambah sample 09
 
-1. Buat `09-advanced/samples/NN-name.rs`: std-only, deterministic, tanpa `stdin`,
-   tanpa file eksternal, output jelas, selesai < 5 detik. Tambahkan komentar header
-   yang menjelaskan konsep.
-2. Tambah entri di `09-advanced/samples/notes.json`:
+1. Buat `09-advanced/samples/NN-name/main.rs`: std-only, deterministic, tanpa
+   `stdin`, tanpa file eksternal, output jelas, selesai < 5 detik. Tambahkan
+   komentar header yang menjelaskan konsep.
+2. Tambah `09-advanced/samples/NN-name/meta.json`:
 
 ```json
 {
-  "file": "13-new-sample.rs",
-  "name": "13 New Sample",
-  "title": "Judul singkat",
+  "id": "modul-09/13-new-sample",
+  "title": "13 New Sample",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Judul singkat",
+  "guide": { "title": "Modul 09-advanced: 13 New Sample", "steps": ["Poin 1", "Poin 2"] },
   "notes": ["Poin 1", "Poin 2", "Poin 3"]
 }
 ```
@@ -195,12 +200,16 @@ Catatan dokumentasi modul:
 3. Verifikasi:
 
 ```bat
-curl http://127.0.0.1:7878/samples/09
+curl http://127.0.0.1:7878/api/samples
 ```
 
-Pastikan jumlah entri bertambah, POST kodenya ke `/run`, lalu buka playground:
-dropdown harus menunjukkan sample baru, notes ter-render, dan Run memberi output.
-Perbarui tabel di `09-advanced/README.md` dan root README bila perlu.
+Pastikan total sample bertambah (30 + N), POST kodenya ke `/run`, lalu buka
+playground: grup `Modul 09` harus menunjukkan sample baru, notes ter-render, dan
+Run memberi output. Perbarui tabel di `09-advanced/README.md` dan root README bila perlu.
+
+Untuk sample inti, pakai pola yang sama di
+`web-compiler/samples/core/NN-name/` dengan `group: "core"` dan
+`groupLabel: "Sample"`; server otomatis menyatukan keduanya di `/api/samples`.
 
 Jangan menambahkan crate ke sample playground; framework/database/package yang
 perlu crate dipraktikkan di `10-final-app` atau project Cargo terpisah.
@@ -378,7 +387,7 @@ merge tanpa permintaan.
 | `cargo build --workspace` gagal setelah 09/10 ditambahkan ke root `members` | 09 tidak punya `Cargo.toml`; 10 punya `[workspace]` sendiri. 09 tetap sample; 10 standalone — jangan masukkan 09 ke root `members`. |
 | 08 build offline gagal karena `dependencies/` | `dependencies/` di-ignore; `cargo vendor` ulang, atau rename `.cargo/config.toml` untuk build online. |
 | Port 7878 sudah dipakai | Proses server lama: `netstat -ano | findstr :7878`, `taskkill /PID <pid> /F`, jalankan ulang `node server.js`. |
-| Sample 09 tidak muncul di dropdown | Server belum menjalankan kode baru / `/samples/09` error. Cek `curl .../samples/09`; restart server. |
+| Sample tidak muncul di sidebar | Server belum menjalankan kode baru / `/api/samples` error. Cek `curl .../api/samples` (total 30); pastikan tiap folder punya `main.rs` + `meta.json`; restart server. |
 | `git add` gagal di `nul` | File sampah; hapus, lalu add ulang. |
 | Error path `/c/Users/...` pada rustc/cargo | Tool native tidak menerjemahkan path MSYS; pakai `C:/...` (forward slash) untuk argumen native. |
 | Error `u64: ToSql/FromSql` di rusqlite | SQLite memakai i64; konversi id `as i64`/`as u64`. |
@@ -389,8 +398,8 @@ merge tanpa permintaan.
 
 ## 12. Menambahkan sesuatu — checklist
 
-**Sample playground:** file .rs std-only → entri notes.json → `/samples/09` → POST `/run`
-semua sample → browser (dropdown + notes + run) → perbarui 09 README/root README.
+**Sample playground:** folder `main.rs` + `meta.json` → `/api/samples` (30) → POST `/run`
+semua sample → browser (sidebar + notes + run) → perbarui 09 README/root README.
 
 **Modul belajar:** `NN-name/` dengan `Cargo.toml`, `README.md`, `src/main.rs`,
 `exercises/` bila perlu; tambah ke root `members` bila modul kecil/std; untuk crate

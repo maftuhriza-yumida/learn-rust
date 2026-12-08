@@ -1,0 +1,20 @@
+{
+  "id": "core/12-closures",
+  "title": "Closures",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 12: Closures",
+    "steps": [
+      "Gunakan `|args| body`",
+      "Capture variabel luar secara otomatis",
+      "Pakai `move` jika closure dipindahkan antar thread"
+    ]
+  },
+  "notes": [
+    "|x: i32| x * 2 — closure literal.",
+    "Capture otomatis variabel luar (base).",
+    "move || — pindahkan nilai captured ke closure.",
+    "map/collect — closure sebagai fungsi transformasi."
+  ]
+}

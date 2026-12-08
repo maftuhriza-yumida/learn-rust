@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/01-polymorphism",
+  "title": "01 Polymorphism",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Polymorphism: generic vs dyn vs enum",
+  "guide": {
+    "title": "Modul 09-advanced: 01 Polymorphism",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "Generics (T: Shape) = dispatch statis; compiler membuat salinan kode per tipe (monomorphization).",
+    "dyn Shape = trait object; dispatch runtime lewat v-tabel, butuh Box/referensi karena ukuran tidak pasti.",
+    "Enum + match = himpunan varian tertutup; compiler menolak match yang tidak lengkap (exhaustive).",
+    "Pilih generic untuk performa/statis, dyn untuk koleksi campuran, enum untuk variabel tertutup.",
+    "Box<dyn Shape> menaruh nilai di heap; &dyn Shape cukup borrow."
+  ]
+}

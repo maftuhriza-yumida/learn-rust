@@ -1,0 +1,20 @@
+{
+  "id": "core/18-lifetimes",
+  "title": "Lifetimes",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 18: Lifetime",
+    "steps": [
+      "Gunakan `<'a>` jika fungsi mengembalikan referensi",
+      "Hindari dangling references",
+      "Kompiler akan membantu jika anotasi kurang"
+    ]
+  },
+  "notes": [
+    "&'a str — referensi dengan lifetime 'a.",
+    "struct Excerpt<'a> menyimpan referensi; lifetime harus cukup lama.",
+    "fn longest<'a>(x: &'a str, y: &'a str) -> &'a str — hasil tidak lebih lama dari input terpendek.",
+    "Mencegah referensi ke data yang sudah hilang."
+  ]
+}

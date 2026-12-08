@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/10-macros",
+  "title": "10 Macros",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Macro: macro_rules! dan repetition",
+  "guide": {
+    "title": "Modul 09-advanced: 10 Macros",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "macro_rules! membuat macro deklaratif dengan metavariable ($x:expr, $name:ident).",
+    "Repetition ($($value:expr),*) mensuport n argumen; $(,)? menangani trailing comma.",
+    "stringify! menghasilkan tekanan source sebagai &str; ! menandai makro.",
+    "Macro diekspansi saat compile; bisa menghasilkan statement/ekspresi/block.",
+    "Proc macro (derive/attribute) ditulis di crate terpisah dan lebih kuat; contoh: serde derive."
+  ]
+}

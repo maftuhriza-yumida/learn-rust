@@ -1,0 +1,20 @@
+{
+  "id": "core/16-operator-overloading",
+  "title": "Operator Overloading",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 16: Operator Overload",
+    "steps": [
+      "Implementasikan trait dari `std::ops`",
+      "Tentukan `type Output`",
+      "Pakai `#[derive(Copy)]` jika objek kecil"
+    ]
+  },
+  "notes": [
+    "impl Add for Vec2 — operator +.",
+    "type Output = Vec2 — tipe hasil operator.",
+    "AddAssign — operator +=; Neg — unary -.",
+    "#[derive(Clone, Copy)] — salinan otomatis (nilai)."
+  ]
+}

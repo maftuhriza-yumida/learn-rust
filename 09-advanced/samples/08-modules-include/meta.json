@@ -1,0 +1,22 @@
+{
+  "id": "modul-09/08-modules-include",
+  "title": "08 Modules (Include)",
+  "group": "modul-09",
+  "groupLabel": "Modul 09",
+  "topic": "Modules: mod + use + pub (ganti #include)",
+  "guide": {
+    "title": "Modul 09-advanced: 08 Modules (Include)",
+    "steps": [
+      "Baca kode dan identifikasi pola yang dipakai.",
+      "Jalankan sample dan amati output-nya.",
+      "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
+    ]
+  },
+  "notes": [
+    "mod mendefinisikan modul; file modul memakai src/nama.rs atau src/nama/mod.rs.",
+    "pub/use mengontrol apa yang terlihat dan mempersingkat path; tidak ada preprocessor.",
+    "Modul privat tidak bisa diakses dari luar, tapi fungsi pub bisa membungkusnya.",
+    "include! memasukkan sumber file saat compile (jarang); include_str!/include_bytes! untuk data.",
+    "Di playground single-file, modul ditulis inline; di Cargo, pindah ke file modul."
+  ]
+}

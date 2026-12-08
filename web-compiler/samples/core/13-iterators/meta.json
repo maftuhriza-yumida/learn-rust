@@ -1,0 +1,20 @@
+{
+  "id": "core/13-iterators",
+  "title": "Iterators",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 13: Functional Rust",
+    "steps": [
+      "`map`, `filter`, `fold` untuk pipeline data",
+      "Iterator bersifat *lazy* (perlu `collect`)",
+      "Pakai `into_iter()` jika ingin konsumsi data"
+    ]
+  },
+  "notes": [
+    "iter() = &, iter_mut() = &mut, into_iter() = nilai.",
+    "filter -> map -> collect: lazy, dihitung saat collect.",
+    "sum / max / unwrap — konsumen iterator.",
+    "chain — gabung dua iterator; join(\" \") — rangkas string."
+  ]
+}

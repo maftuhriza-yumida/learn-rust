@@ -36,10 +36,12 @@ commands before reporting done.
 
 - 01-08: learning modules. Root Cargo workspace includes 01-08. Most have
   README/Cargo.toml/src/main.rs; 02/03/08 have exercises.
-- 09-advanced: 12 std-only samples in `samples/` + `notes.json`; no Cargo.toml;
-  served by web-compiler via `GET /samples/09`.
+- 09-advanced: 12 std-only samples in `samples/<NN-name>/{main.rs,meta.json}`;
+  no Cargo.toml; served by web-compiler via `GET /api/samples` (with
+  `web-compiler/samples/core`).
 - 10-final-app: standalone crate/workspace (axum + rusqlite bundled), lib+bin, 4 tests, README.
-- web-compiler: Node static/rustc runner on 127.0.0.1:7878; 30 samples (18 embedded + 12 from 09).
+- Ferris Learn (folder `web-compiler/`): Node static/rustc runner on 127.0.0.1:7878; 30 samples (18 in
+  `web-compiler/samples/core` + 12 in `09-advanced/samples`).
 - shared/: run_exercise.sh, compile.sh.
 - Root README; docs/HANDOVER.md; agents/learn-rust/SKILL.md.
 
@@ -59,10 +61,10 @@ commands before reporting done.
 
 - Playground:
   - `cd web-compiler && node server.js` (background); open http://127.0.0.1:7878/
-  - `curl -s http://127.0.0.1:7878/samples/09` → 12 entries.
+  - `curl -s http://127.0.0.1:7878/api/samples` → 30 entries (18 core + 12 modul 09).
   - Restart after server.js edits; port conflict → netstat/taskkill.
 - 09 sample:
-  - `rustc --edition 2021 -O -o C:/path/x.exe 09-advanced/samples/x.rs && C:/path/x.exe`
+  - `rustc --edition 2021 -O -o C:/path/x.exe 09-advanced/samples/x/main.rs && C:/path/x.exe`
   - or POST `{code}` to `/run`.
 - App:
   - `cd 10-final-app && cargo test` (4 passed)
@@ -73,11 +75,13 @@ commands before reporting done.
 
 ## Adding a 09 sample
 
-1. `09-advanced/samples/NN-name.rs`: std-only, no stdin/external files, deterministic,
-   <5s, clear output, header comment.
-2. Add an entry to notes.json: `file`, `name`, `title`, `notes` (3-6 Indonesian bullets).
-3. Verify: `curl /samples/09` count; POST each code to `/run` (0 exit); browser dropdown
-   count = 18 + N, notes render, run output.
+1. `09-advanced/samples/NN-name/main.rs`: std-only, no stdin/external files,
+   deterministic, <5s, clear output, header comment.
+2. Add `meta.json` beside it with `id` (`modul-09/NN-name`), `title`, `group`
+   (`modul-09`), `groupLabel` (`Modul 09`), `topic`, `guide` (`title` + `steps`),
+   and `notes` (3-6 Indonesian bullets).
+3. Verify: `curl /api/samples` total = 30 + N; POST each code to `/run` (0 exit);
+   browser shows the new item under `Modul 09`, notes render, run output.
 4. Update the 09-advanced README table and root README if needed.
 
 No crates in playground; framework/database/package examples belong in 10 or a standalone

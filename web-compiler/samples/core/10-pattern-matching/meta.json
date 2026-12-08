@@ -1,0 +1,22 @@
+{
+  "id": "core/10-pattern-matching",
+  "title": "Pattern Matching",
+  "group": "core",
+  "groupLabel": "Sample",
+  "guide": {
+    "title": "Modul 10: Advanced Patterns",
+    "steps": [
+      "Destructure nested struct/enum",
+      "Gunakan `if` guards untuk kondisi tambahan",
+      "Pakai range patterns `..=`"
+    ]
+  },
+  "notes": [
+    "let Point { x, y } = p; — destructuring struct.",
+    "i if i < 0 => — guard (pola plus kondisi).",
+    "1..=9 — range pattern inklusif.",
+    "(0, _) — _ = nilai tidak peduli.",
+    "Some(Point { x, y }) if x == y — pola bertingkat + guard.",
+    "for (a, b) in pairs — array di-iterasi by value (edition 2021)."
+  ]
+}
