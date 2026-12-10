@@ -12,11 +12,19 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Associated type (type Item) memberi tipe concrete per implementasi, bukan tipe parameter tambahan.",
-    "Container untuk Vec<T> dan Fixed<T, N> memakai interface yang sama tanpa generic parameter publik.",
-    "Const generics (const N: usize) menerima nilai konstanta sebagai parameter tipe (ukuran array).",
-    "T: Copy dibutuhkan untuk Fixed karena array di-value-kan; hati-hati cost.",
-    "first() generic bekerja untuk semua C: Container tanpa tahu isi tipe."
-  ]
+  "notes": {
+    "rust": [
+      "Associated type (type Item) memberi tipe concrete per implementasi, bukan tipe parameter tambahan.",
+      "Container untuk Vec<T> dan Fixed<T, N> memakai interface yang sama tanpa generic parameter publik.",
+      "Const generics (const N: usize) menerima nilai konstanta sebagai parameter tipe (ukuran array).",
+      "T: Copy dibutuhkan untuk Fixed karena array di-value-kan; hati-hati cost.",
+      "first() generic bekerja untuk semua C: Container tanpa tahu isi tipe."
+    ],
+    "cpp": [],
+    "go": []
+  },
+  "na": {
+    "cpp": "C++ tidak memiliki associated type/const generics yang setara langsung; template dapat mensimulasikan sebagian.",
+    "go": "Go tidak memiliki associated type/const generics; generic type parameter tidak sama."
+  }
 }

@@ -1,0 +1,33 @@
+{
+  "id": "compare/02-variables-types",
+  "title": "02 Variabel & Tipe",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Variabel dan tipe data",
+  "guide": {
+    "title": "Variabel dan tipe data",
+    "steps": [
+      "1. Bandingkan cara mendeklarasikan: let, int/double, dan :=.",
+      "2. Perhatikan inferensi tipe dari nilai literal.",
+      "3. Jalankan; output 10 3.5 42 harus sama."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "let membuat binding immutable; tambahkan mut jika perlu.",
+      "Tipe i32/f64 bisa ditulis eksplisit; di sini dipilih compiler.",
+      "println! memakai {} untuk memformat argumen."
+    ],
+    "cpp": [
+      "Deklarasi eksplisit: int dan double.",
+      "std::cout mencetak; operator << menyambung nilai.",
+      "double dipakai untuk nilai desimal."
+    ],
+    "go": [
+      ":= mendeklarasikan dan mengisi nilai sekaligus.",
+      "fmt.Println memisahkan argumen dengan spasi.",
+      "Tipe int dan float64 dipilih compiler dari literal."
+    ]
+  },
+  "na": {}
+}

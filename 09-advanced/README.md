@@ -4,11 +4,12 @@ Modul playground untuk pendekatan lanjutan: library, include, framework, databas
 dependency, polymorphism, package, encapsulation, extend, dan inheritance (plus
 pola yang dipakai di aplikasi akhir).
 
-Semua sample di `samples/` **std-only**, jadi bisa dijalankan langsung di web compiler
-(`/run` memanggil `rustc`) tanpa crate. Tiap sample adalah folder berisi `main.rs` +
-`meta.json`. Server membaca kedua root sample (`web-compiler/samples/core` dan
-`09-advanced/samples`) dan menyajikan `/api/samples`; 12 sample ini muncul sebagai
-grup `Modul 09`.
+Semua sample Rust di `samples/` **std-only**, jadi bisa dijalankan langsung di web compiler
+(`/run` dengan `lang: "rust"`) tanpa crate. Sebagian sample juga punya `main.cpp`/`main.go`:
+01–07, 11, 12 semuanya; 10 Rust + C++ (Go N/A); 08/09 tidak punya padanan C++/Go (N/A).
+Server membaca file bahasa yang ada dan menyajikan `/api/samples` dengan tab bahasa;
+12 sample ini muncul sebagai grup `Modul 09`. Tiap sample folder berisi `main.rs` +
+`meta.json`, dan sebagian berisi `main.cpp`/`main.go`.
 
 ## Peta istilah → Rust
 
@@ -27,20 +28,20 @@ grup `Modul 09`.
 
 ## Sample
 
-| File | Topik | Yang dipelajari |
-| :--- | :--- | :--- |
-| `01-polymorphism/main.rs` | polymorphism | generic statis vs `dyn` vs enum tertutup |
-| `02-encapsulation/main.rs` | encapsulation | field privat, modul, sealed trait |
-| `03-extend/main.rs` | extend | extension trait untuk `str`/`i32`, `From`/`Into` |
-| `04-inheritance-composition/main.rs` | inheritance | composition + supertrait + enum |
-| `05-newtype-typestate/main.rs` | newtype/typestate | `TaskId`, state `New`→`Valid` di level tipe |
-| `06-interior-mutability/main.rs` | interior mutability | `Cell`, `RefCell`, `Rc<RefCell>`, `Arc<Mutex>` |
-| `07-errors-iterators/main.rs` | error + iterator | error custom, `?`, `let-else`, filter/map/fold |
-| `08-modules-include/main.rs` | include | modul inline, `pub use`, `use`, private module |
-| `09-associated-types-const-generics/main.rs` | generics | associated type + const generics |
-| `10-macros/main.rs` | macros | `macro_rules!`, repetition, `stringify!` |
-| `11-smart-pointers-deep/main.rs` | smart pointers | `Arc`, `Cow`, `Deref` |
-| `12-generics-traits/main.rs` | generics | blanket impl, trait bound, `where` |
+| File | Topik | Yang dipelajari | Bahasa |
+| :--- | :--- | :--- | :--- |
+| `01-polymorphism/main.rs` | polymorphism | generic statis vs `dyn` vs enum tertutup | Rust + C++ + Go |
+| `02-encapsulation/main.rs` | encapsulation | field privat, modul, sealed trait | Rust + C++ + Go |
+| `03-extend/main.rs` | extend | extension trait untuk `str`/`i32`, `From`/`Into` | Rust + C++ + Go |
+| `04-inheritance-composition/main.rs` | inheritance | composition + supertrait + enum | Rust + C++ + Go |
+| `05-newtype-typestate/main.rs` | newtype/typestate | `TaskId`, state `New`→`Valid` di level tipe | Rust + C++ + Go |
+| `06-interior-mutability/main.rs` | interior mutability | `Cell`, `RefCell`, `Rc<RefCell>`, `Arc<Mutex>` | Rust + C++ + Go |
+| `07-errors-iterators/main.rs` | error + iterator | error custom, `?`, `let-else`, filter/map/fold | Rust + C++ + Go |
+| `08-modules-include/main.rs` | include | modul inline, `pub use`, `use`, private module | Rust (C++/Go N/A) |
+| `09-associated-types-const-generics/main.rs` | generics | associated type + const generics | Rust (C++/Go N/A) |
+| `10-macros/main.rs` | macros | `macro_rules!`, repetition, `stringify!` | Rust + C++ (Go N/A) |
+| `11-smart-pointers-deep/main.rs` | smart pointers | `Arc`, `Cow`, `Deref` | Rust + C++ + Go |
+| `12-generics-traits/main.rs` | generics | blanket impl, trait bound, `where` | Rust + C++ + Go |
 
 ## Menjalankan
 

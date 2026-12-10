@@ -1,0 +1,33 @@
+{
+  "id": "compare/07-smart-pointers",
+  "title": "07 Smart Pointer & Heap",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Smart pointer, shared ownership",
+  "guide": {
+    "title": "Smart pointer vs kepemilikan",
+    "steps": [
+      "1. Rust Rc<RefCell<i32>>: shared ownership + interior mutability.",
+      "2. C++ std::shared_ptr<int>: reference count.",
+      "3. Go new(int) + pointer + GC: tidak ada refcount/smart pointer."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Rc clone menyalin pointer; refcount naik.",
+      "RefCell memungkinkan mutasi borrow saat runtime; borrow_mut().",
+      "Untuk single-thread; Arc/Mutex untuk multithread."
+    ],
+    "cpp": [
+      "make_shared<int> mengalokasikan heap + kontrol.",
+      "auto b = a menambah refcount.",
+      "Destructor otomatis saat refcount nol."
+    ],
+    "go": [
+      "new(int) mengembalikan *int yang diinisialisasi nol.",
+      "b := a menyalin pointer, bukan nilai.",
+      "GC mengelola memori; tidak ada refcount."
+    ]
+  },
+  "na": {}
+}

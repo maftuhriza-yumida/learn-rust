@@ -1,0 +1,33 @@
+{
+  "id": "compare/08-manual-memory",
+  "title": "08 Manual Memory vs Otomatis",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "malloc/free, new/delete, GC",
+  "guide": {
+    "title": "Memori manual dan otomatis",
+    "steps": [
+      "1. C++ malloc/free manual; cek null dan free sekali.",
+      "2. Rust Vec owns/frees otomatis; tidak ada free.",
+      "3. Go make slice + GC; tidak ada free."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Vec<i32> owns buffer; drop saat keluar scope.",
+      "Tanpa manual memory; borrow mencegah dangling.",
+      "iter().sum() menjumlahkan elemen."
+    ],
+    "cpp": [
+      "std::malloc mengalokasikan mentah; std::free membebaskan.",
+      "Cek null sebelum free; jangan double free.",
+      "Alternatif: new[]/delete[] atau std::vector."
+    ],
+    "go": [
+      "make([]int, 3) mengalokasikan slice.",
+      "Tidak ada free; GC membebaskan.",
+      "Range for _, v := range p."
+    ]
+  },
+  "na": {}
+}

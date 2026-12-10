@@ -40,8 +40,11 @@ commands before reporting done.
   no Cargo.toml; served by web-compiler via `GET /api/samples` (with
   `web-compiler/samples/core`).
 - 10-final-app: standalone crate/workspace (axum + rusqlite bundled), lib+bin, 4 tests, README.
-- Ferris Learn (folder `web-compiler/`): Node static/rustc runner on 127.0.0.1:7878; 30 samples (18 in
-  `web-compiler/samples/core` + 12 in `09-advanced/samples`).
+- Ferris Learn (folder `web-compiler/`): Node static/rustc/C++/go runner (C++: g++/clang++ atau MSVC cl) on 127.0.0.1:7878; 54 samples (18 inti + 24 compare in
+  `web-compiler/samples/core`/`compare`, 12 in `09-advanced/samples`). Comparison samples are part of the Sample group in the UI (no separate Comparison menu); each has Rust/C++/Go tabs,
+  identical output, and N/A notes where no equivalent exists. Samples are grouped into level submenus: Base, Core to Advance, Advance; menu labels have no numbering or counts.
+  The sidebar hides all eighteen Rust-only duplicates (Hello World, Loop & Vec, Ownership, Struct & impl, Traits, Trait Objects, Enum Data, Pattern Matching, Generics, Iterators, Smart Pointers, Match, Result, Closures, Custom Error, Operator Overloading, Concurrency, Lifetimes);
+  the API still returns 54 and the sidebar shows 36 unique (24 Sample + 12 Modul Lanjutan).
 - shared/: run_exercise.sh, compile.sh.
 - Root README; docs/HANDOVER.md; agents/learn-rust/SKILL.md.
 
@@ -61,11 +64,11 @@ commands before reporting done.
 
 - Playground:
   - `cd web-compiler && node server.js` (background); open http://127.0.0.1:7878/
-  - `curl -s http://127.0.0.1:7878/api/samples` → 30 entries (18 core + 12 modul 09).
+  - `curl -s http://127.0.0.1:7878/api/samples` → 54 entries (18 core + 12 modul 09 + 24 compare).
   - Restart after server.js edits; port conflict → netstat/taskkill.
 - 09 sample:
   - `rustc --edition 2021 -O -o C:/path/x.exe 09-advanced/samples/x/main.rs && C:/path/x.exe`
-  - or POST `{code}` to `/run`.
+  - or POST `{code, lang:"rust"}` to `/run`; for comparison use `lang:"cpp"`/`"go"` (needs C++/go: g++ or MSVC cl, and go).
 - App:
   - `cd 10-final-app && cargo test` (4 passed)
   - `cargo run` (SQLite taskboard.db); `set TASK_DB=memory`; `BIND=127.0.0.1:3000`.
@@ -76,16 +79,29 @@ commands before reporting done.
 ## Adding a 09 sample
 
 1. `09-advanced/samples/NN-name/main.rs`: std-only, no stdin/external files,
-   deterministic, <5s, clear output, header comment.
+   deterministic, <5s, clear output, header comment. If C++/Go equivalents exist,
+   add `main.cpp`/`main.go` and a per-language `notes` object.
 2. Add `meta.json` beside it with `id` (`modul-09/NN-name`), `title`, `group`
    (`modul-09`), `groupLabel` (`Modul 09`), `topic`, `guide` (`title` + `steps`),
    and `notes` (3-6 Indonesian bullets).
-3. Verify: `curl /api/samples` total = 30 + N; POST each code to `/run` (0 exit);
-   browser shows the new item under `Modul 09`, notes render, run output.
+3. Verify: `curl /api/samples` total = 54 + N; POST each code to `/run` (0 exit);
+   include `"level"` (1–4) in the new `meta.json`; the UI groups it into Base, Core to Advance, or Advance without numbering/counts. The browser shows the new item under `Modul Lanjutan`, notes render, run output.
 4. Update the 09-advanced README table and root README if needed.
 
 No crates in playground; framework/database/package examples belong in 10 or a standalone
 Cargo project.
+
+## Adding a comparison sample
+
+1. Create `web-compiler/samples/compare/NN-name/` with the language files that
+   apply (`main.rs`, `main.cpp`, `main.go`) plus `meta.json`.
+2. Use `notes` as an object keyed by language; use `na` as an object keyed by
+   language when there is no equivalent approach (state the alternative, e.g.
+   GC vs ownership/RAII). See `web-compiler/samples/compare/README.md`.
+3. Keep output identical across available languages. Test each language with
+   `/run` (`{"code":"...","lang":"cpp"|"go"}`) and verify the tabs, notes, and
+   N/A panel in the browser. Add `"level"` (1–4) in `meta.json`; the UI sorts by
+   level into Base, Core to Advance, or Advance without numbering/counts. No server restart needed for `/api/samples`.
 
 ## Adding a learning module
 
@@ -122,7 +138,7 @@ Cargo project.
 ## Verification gates
 
 - Docs-only: check every local link/path exists; commands match repo; no stale counts.
-- Playground: 30 samples; new sample compiles/runs via /run; notes present; browser updates.
+- Playground: 54 samples (36 unique in sidebar); new sample compiles/runs via /run; notes present; browser updates.
 - 09: compile+run each sample; report OK/total.
 - 10: cargo test 4/4, cargo build; optionally run server and curl endpoints.
 - Modules: build/run touched module; workspace change → cargo check --workspace.
@@ -131,7 +147,7 @@ Cargo project.
 
 ## Handover checklist
 
-- Fresh clone: install Rust + MSVC + Node; start playground (30 samples); run
+- Fresh clone: install Rust + MSVC + Node; start playground (54 samples; 36 unique); run
   cargo test/run in 10; run one module; read docs/HANDOVER.md and this skill.
 - For 08 fresh clone: dependencies/ is gitignored; cargo vendor or adjust
   .cargo/config for an online build.

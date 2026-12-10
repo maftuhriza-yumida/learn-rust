@@ -1,0 +1,35 @@
+{
+  "id": "compare/14-enum-data",
+  "title": "14 Data-carrying Enums",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Enum varian dengan data",
+  "level": 2,
+  "guide": {
+    "title": "Modul 09: Data-carrying Enums — comparison",
+    "steps": [
+      "Gunakan enum varian untuk model domain",
+      "Destructure data di dalam `match`",
+      "Gunakan `impl` untuk logika bisnis enum"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Varian enum bisa membawa data: tuple (Color) atau struct (Move).",
+      "Quit — unit variant (tanpa data).",
+      "match harus exhaustive: semua varian dicakup.",
+      "match self dengan &self — cocokkan tanpa memindahkan."
+    ],
+    "cpp": [
+      "std::variant menggantikan enum sum type; std::visit dispatch.",
+      "std::pair/tuple/std::string membawa data tiap varian.",
+      "if constexpr memilih jenis; exhaustive secara manual."
+    ],
+    "go": [
+      "tagged struct (kind + field) adalah idiom Go untuk sum type.",
+      "Switch pada kind menggantikan match; tidak ada variant type terbawa.",
+      "Go tidak memiliki enum data; gunakan interface/terpisah bila perlu."
+    ]
+  },
+  "na": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "compare/19-result",
+  "title": "19 Result",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Error sebagai nilai (Result)",
+  "level": 2,
+  "guide": {
+    "title": "Result: error sebagai nilai",
+    "steps": [
+      "1. Lihat jenis Result<Ok, Err>.",
+      "2. Jalankan pembagian normal dan nol.",
+      "3. Bandingkan cara C++/Go melaporkan error."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Result adalah Result<Ok, Err> yang eksplisit.",
+      "Operasi mengembalikan Err jika b nol.",
+      "Cocok untuk error yang bisa dikembalikan, bukan panic."
+    ],
+    "cpp": [
+      "std::variant menyimpan dua kemungkinan nilai.",
+      "Cek holds_alternative untuk Ok/Err.",
+      "Cetak teks Ok/Err secara manual."
+    ],
+    "go": [
+      "Struct Result memakai Ok/Value/Err.",
+      "Cek field Ok sebelum memakai Value.",
+      "Error disimpan sebagai string."
+    ]
+  },
+  "na": {}
+}

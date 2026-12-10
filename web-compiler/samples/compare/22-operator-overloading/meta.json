@@ -1,0 +1,34 @@
+{
+  "id": "compare/22-operator-overloading",
+  "title": "22 Operator Overloading",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Operator dan tipe kustom",
+  "level": 3,
+  "guide": {
+    "title": "Operator Overloading",
+    "steps": [
+      "1. Lihat implementasi Add/AddAssign/Neg.",
+      "2. Jalankan penjumlahan dan negasi.",
+      "3. Bandingkan operator di C++/Go."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Trait/impl operator Add, AddAssign, Neg.",
+      "Operator+ dan operator+= dipakai di main.",
+      "Debug mencetak Vec2 { x: ..., y: ... }."
+    ],
+    "cpp": [
+      "Operator+ / operator+ / operator+= overload.",
+      "Operator<< untuk format Vec2.",
+      "std::fixed/setprecision satu desimal."
+    ],
+    "go": [
+      "Go tidak mendukung operator overloading.",
+      "Fungsi add/neg/addAssign menggantikan operator.",
+      "fmt.Printf dengan %.1f untuk satu desimal."
+    ]
+  },
+  "na": {}
+}

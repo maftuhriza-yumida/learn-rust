@@ -1,0 +1,35 @@
+{
+  "id": "compare/13-trait-objects-inheritance",
+  "title": "13 Trait Objects & Inheritance",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Trait objects, dynamic dispatch, inheritance-like",
+  "level": 3,
+  "guide": {
+    "title": "Modul 08: Dynamic Dispatch — comparison",
+    "steps": [
+      "Gunakan `dyn Trait` untuk polimorfisme runtime",
+      "Selalu bungkus dengan `Box<dyn Trait>` atau referensi",
+      "Cocok untuk koleksi heterogen"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "dyn Animal — trait object: banyak tipe dalam satu vektor.",
+      "Box<dyn Animal> — trait object di heap, ukuran pasti.",
+      "Dispatch dinamis (runtime) vs generic (compile time).",
+      "a.name() — auto-deref dari &Box<dyn Animal>."
+    ],
+    "cpp": [
+      "trait Animal dengan dua metode; impl per tipe.",
+      "Box<dyn Animal> membuat vektor heterogen dengan dispatch dinamis.",
+      "Loop memanggil name()/speak() pada tipe dasar."
+    ],
+    "go": [
+      "abstract class Animal dengan pure virtual name/speak.",
+      "Dog/Cat turunan; vector<unique_ptr<Animal>> + virtual dispatch.",
+      "Destruktor virtual mencegah undefined behavior saat delete."
+    ]
+  },
+  "na": {}
+}

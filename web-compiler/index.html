@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferris Learn — Rust Playground</title>
+<title>Ferris Learn — Rust / C++ / Go Playground</title>
 <style>
   :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9aa7b4; --accent:#58a6ff; --border:#2a3441; }
   *{box-sizing:border-box}
   body{margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;}
-  .wrap{max-width:980px; margin:0 auto; padding:24px 18px 48px}
+  .wrap{max-width:1200px; margin:0 auto; padding:24px 18px 48px}
   h1{margin:0 0 4px; font-size:24px}
   .sub{margin:0 0 14px; color:var(--muted); font-size:14px}
   .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px}
@@ -20,9 +20,27 @@
   button.primary{background:#1f6feb; border-color:#1f6feb; color:#fff; font-weight:600}
   button.primary:hover{background:#388bfd}
   button:hover{background:#26303f}
+  #run:disabled{opacity:.5; cursor:not-allowed}
   #status{font-size:13px; color:var(--muted)}
   #status.ok{color:#3fb950}
   #status.err{color:#ff7b72}
+  /* ---------- bahasa tabs ---------- */
+  .lang-tabs{display:flex; gap:6px; margin:0 0 8px; flex-wrap:wrap}
+  .lang-tab{
+    font:inherit; font-size:13px; padding:6px 12px; border-radius:8px; cursor:pointer;
+    background:#1d2530; border:1px solid var(--border); color:var(--text);
+  }
+  .lang-tab:hover{background:#26303f}
+  .lang-tab.active{background:var(--accent); border-color:var(--accent); color:#0d1117; font-weight:600}
+  .lang-tab.is-na{border-style:dashed; color:var(--muted)}
+  .lang-tab.is-na:hover{color:var(--text)}
+  .lang-tab.is-pending{opacity:.65}
+  .lang-message{
+    margin:0 0 10px; padding:14px; border:1px dashed var(--border); border-radius:10px;
+    background:#11161d; color:var(--muted); font-size:14px; line-height:1.5;
+  }
+  .lang-message strong{display:block; margin-bottom:4px; color:var(--text)}
+  .lang-message p{margin:0}
   /* ---------- code editor with syntax highlighting ---------- */
   .code-io{
     position:relative; margin:0; background:#0d1117; border:1px solid var(--border);
@@ -67,35 +85,41 @@
   #output.err{color:#ff9b9b}
   .hint{font-size:13px; color:var(--muted); margin-top:14px}
   .hint code{color:#ffd166}
-  .wrap{max-width:1200px}
   .layout{display:grid; grid-template-columns:200px 1fr 300px; gap:20px}
   .sidebar{display:flex; flex-direction:column; gap:14px}
   .card2{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px}
   .card2 h2{margin:0 0 10px; font-size:12.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted)}
   .card2 ul{margin:0; padding-left:18px; font-size:13px; line-height:1.5}
   .card2 li{margin:6px 0}
-    .mod-btn{text-align:left;padding:7px 10px;border:none;background:transparent;color:var(--text);border-radius:6px;font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.35}
+  .mod-btn{text-align:left;padding:7px 10px;border:none;background:transparent;color:var(--text);border-radius:6px;font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.35}
     .mod-btn:hover{background:var(--border)}
     .mod-btn.active{background:var(--accent);color:#0d1117;font-weight:600}
     .mod-group{margin:2px 0 6px}
     .mod-group > summary{
       list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;
       padding:6px 8px;border-radius:6px;font-size:11.5px;font-weight:700;
-      letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+      color:var(--muted);letter-spacing:.04em;text-transform:uppercase;
       user-select:none;outline:none
     }
-    .mod-group > summary::-webkit-details-marker{display:none}
-    .mod-group > summary:hover{background:var(--border);color:var(--text)}
-    .mod-group > summary::before{
-      content:"\25B6";font-size:9px;transition:transform .15s ease;flex:0 0 auto
+    .mod-group.mod-level > summary{
+      padding:4px 8px 4px 20px;font-size:10.5px;font-weight:600;
+      letter-spacing:.03em;color:var(--muted);text-transform:none
     }
-    .mod-group[open] > summary::before{transform:rotate(90deg)}
-    .mod-group[open] > summary{color:var(--text)}
-    .mod-items{padding-left:6px;margin-top:2px;display:flex;flex-direction:column;gap:2px}
-    .mod-items .mod-btn{font-size:13px;padding:5px 8px;width:100%}
-    .mod-group > summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .mod-group > summary .cnt{flex:0 0 auto;margin-left:auto;opacity:.75;font-weight:600}
-    .legend .kw{color:#ffd166; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#1d2530; padding:0 4px; border-radius:4px}
+    .mod-group.mod-level > summary::before{font-size:8px}
+    .mod-group.mod-level > .mod-items{padding-left:12px}
+    .mod-group.mod-level .mod-btn{font-size:12.5px;padding:4px 7px}
+  .mod-group > summary::-webkit-details-marker{display:none}
+  .mod-group > summary:hover{background:var(--border);color:var(--text)}
+  .mod-group > summary::before{
+    content:"\25B6";font-size:9px;transition:transform .15s ease;flex:0 0 auto
+  }
+  .mod-group[open] > summary::before{transform:rotate(90deg)}
+  .mod-group[open] > summary{color:var(--text)}
+  .mod-items{padding-left:6px;margin-top:2px;display:flex;flex-direction:column;gap:2px}
+  .mod-items .mod-btn{font-size:13px;padding:5px 8px;width:100%}
+  .mod-group > summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mod-group > summary .cnt{flex:0 0 auto;margin-left:auto;opacity:.75;font-weight:600}
+  .legend .kw{color:#ffd166; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#1d2530; padding:0 4px; border-radius:4px}
   .notes .term{color:#ffd166; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .notes b{color:var(--accent)}
   .sidebar-right{position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow-y:auto; padding-right:4px}
@@ -113,7 +137,7 @@
 <body>
 <div class="wrap">
   <h1>🦀 Ferris Learn</h1>
-    <p class="sub">Playground &amp; compiler Rust untuk belajar — <code>rustc</code> di komputermu, tanpa internet.</p>
+  <p class="sub">Playground &amp; compiler Rust/C++/Go untuk belajar — <code>rustc</code>, <code>g++</code>, <code>go</code> di komputermu, tanpa internet.</p>
 
   <div class="layout">
     <aside class="sidebar sidebar-left">
@@ -130,7 +154,14 @@
         <span id="ver" style="font-size:12.5px"></span>
       </div>
 
-      <div class="code-io">
+      <div class="lang-tabs" id="lang-tabs">
+        <button type="button" class="lang-tab active" data-lang="rust">Rust</button>
+        <button type="button" class="lang-tab" data-lang="cpp">C++</button>
+        <button type="button" class="lang-tab" data-lang="go">Go</button>
+      </div>
+      <div id="langMessage" class="lang-message" style="display:none"></div>
+
+      <div class="code-io" id="codeIo">
         <pre class="code-highlight" aria-hidden="true"><code id="codeHighlight"></code></pre>
         <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off">fn main() {
     println!("Hello, Rust!");
@@ -141,8 +172,12 @@
       <pre id="output">Klik “Jalankan” untuk melihat hasil…</pre>
 
       <p class="hint">
-        18 contoh: dasar, ownership, OOP (struct/trait/enum/dyn/generics/operator), pattern matching,
-        iterator/closure, error kustom, smart pointer, threading, lifetime. Kode dikompilasi <code>rustc</code> lokal (batas 5 detik).
+        54 sample tersedia; sidebar menampilkan 36 unik (18 core Rust-only untuk topik
+        yang sudah punya versi compare disembunyikan): 24 Sample (semua compare)
+        + 12 modul lanjutan. Submenu level: Base, Core to Advance, Advance. Pilih satu grup
+        atau submenu; grup/submenu lain otomatis menutup. Output tiap bahasa harus sama;
+        N/A tampil bila bahasa tidak punya pendekatan setara. C++ butuh <code>g++</code>/<code>clang++</code>
+        atau MSVC <code>cl.exe</code>, Go butuh <code>go</code>; kode dikompilasi lokal.
       </p>
     </div>
 
@@ -159,9 +194,9 @@
       <section class="card2">
         <h2>Legenda sintaks</h2>
         <ul class="legend">
-          <li><span class="kw">fn</span> fungsi / entri program</li>
+          <li><span class="kw">fn</span> fungsi / entri program (Rust)</li>
           <li><span class="kw">let</span> binding variabel (default immutable)</li>
-          <li><span class="kw">mut</span> variabel bisa diubah</li>
+          <li><span class="kw">mut</span> variabel bisa diubah (Rust)</li>
           <li><span class="kw">&amp;</span> borrow referensi (<span class="kw">&amp;mut</span> mutable)</li>
           <li><span class="kw">struct</span> tipe data berstruktur</li>
           <li><span class="kw">impl</span> blok metode / implementasi</li>
@@ -175,28 +210,56 @@
           <li><span class="kw">iter / map / collect</span> pipeline iterator</li>
           <li><span class="kw">dyn</span> trait object (dispatch runtime)</li>
           <li><span class="kw">&lt;T&gt;</span> tipe parameter generik</li>
+          <li><span class="kw">std::cout / fmt.Println</span> output C++ / Go</li>
         </ul>
       </section>
     </aside>
   </div>
-  </div>
-  <script>
+</div>
+<script>
   var SAMPLES = {};
-  var NOTES = {};
-  var MODULE_GUIDES = {};
-  var ADVANCED = {};
+  var current = null;
+  var currentLang = "rust";
 
-  // ---- syntax highlighting (Rust) ----
+  // Duplikasi di sidebar: versi compare sudah menutupi topik ini; API tetap mengembalikan 54.
+  var HIDDEN_CORE = new Set([
+    "core/1-hello-world",
+    "core/2-loop-vec",
+    "core/3-ownership",
+    "core/4-match",
+    "core/5-result",
+    "core/6-struct-impl",
+    "core/7-traits",
+    "core/8-trait-objects",
+    "core/9-enum-data",
+    "core/10-pattern-matching",
+    "core/11-generics",
+    "core/12-closures",
+    "core/13-iterators",
+    "core/14-custom-error",
+    "core/15-smart-pointers",
+    "core/16-operator-overloading",
+    "core/17-concurrency",
+    "core/18-lifetimes",
+  ]);
+
+  // ---- syntax highlighting ----
   var KEYWORDS = new Set(("as break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self static struct super trait true type unsafe use where while async await").split(" "));
   var KW2 = new Set(("self Self super crate").split(" "));
   var TYPES = new Set(("u8 i8 u16 i16 u32 i32 u64 i64 u128 i128 usize isize f32 f64 bool char str String Vec Option Result Box Rc Arc HashMap HashSet".split(" ")));
+  var CPP_KEYWORDS = new Set(("alignas alignof and and_eq asm auto bitand bior xor bnot bool break case catch char char8_t char16_t char32_t class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while").split(" "));
+  var CPP_KW2 = new Set(("override final").split(" "));
+  var CPP_TYPES = new Set(("size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t string vector shared_ptr unique_ptr make_shared make_unique pair tuple").split(" "));
+  var GO_KEYWORDS = new Set(("break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var").split(" "));
+  var GO_KW2 = new Set(("nil iota true false").split(" "));
+  var GO_TYPES = new Set(("bool byte complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr any").split(" "));
 
   function escHtml(t) {
-    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function highlightRust(src) {
-    var re = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|('[A-Za-z_][A-Za-z0-9_]*)|(\b[0-9][0-9_]*(?:\.[0-9_]*)?(?:[eE][+-]?[0-9]+)?[a-zA-Z]*)|(#!?\[[^\]]*\])|([A-Za-z_][A-Za-z0-9_]*!?)|(\s+)|([\s\S])/g;
+  function highlightLang(src, kw, kw2, types) {
+    var re = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])*')|('[A-Za-z_][A-Za-z0-9_]*)|(\b[0-9][0-9_]*(?:\.[0-9_]*)?(?:[eE][+-]?[0-9]+)?[a-zA-Z]*)|([A-Za-z_][A-Za-z0-9_]*!?)|(\s+)|([\s\S])/g;
     var out = "", m;
     while ((m = re.exec(src)) !== null) {
       if (m[1]) out += '<span class="tok tok-comment">' + escHtml(m[1]) + '</span>';
@@ -205,29 +268,45 @@
       else if (m[4]) out += '<span class="tok tok-char">' + escHtml(m[4]) + '</span>';
       else if (m[5]) out += '<span class="tok tok-lifetime">' + escHtml(m[5]) + '</span>';
       else if (m[6]) out += '<span class="tok tok-num">' + escHtml(m[6]) + '</span>';
-      else if (m[7]) out += '<span class="tok tok-attr">' + escHtml(m[7]) + '</span>';
-      else if (m[8]) {
-        var isMacro = m[8].slice(-1) === "!";
-        var name = isMacro ? m[8].slice(0, -1) : m[8];
+      else if (m[7]) {
+        var isMacro = m[7].slice(-1) === "!";
+        var name = isMacro ? m[7].slice(0, -1) : m[7];
         var cls = "tok-plain";
-        if (KW2.has(name)) cls = "tok-kw2";
-        else if (KEYWORDS.has(name)) cls = "tok-kw";
-        else if (TYPES.has(name)) cls = "tok-type";
+        if (kw2.has(name)) cls = "tok-kw2";
+        else if (kw.has(name)) cls = "tok-kw";
+        else if (types.has(name)) cls = "tok-type";
         else if (isMacro) cls = "tok-macro";
         else if (src[re.lastIndex] === "(") cls = "tok-fn";
-        out += '<span class="tok ' + cls + '">' + escHtml(m[8]) + '</span>';
+        out += '<span class="tok ' + cls + '">' + escHtml(m[7]) + '</span>';
       }
-      else if (m[9]) out += escHtml(m[9]);
-      else out += escHtml(m[10]);
+      else if (m[8]) out += escHtml(m[8]);
+      else out += escHtml(m[9]);
     }
     return out;
   }
+  function highlightRust(src) { return highlightLang(src, KEYWORDS, KW2, TYPES); }
+  function highlightCpp(src) { return highlightLang(src, CPP_KEYWORDS, CPP_KW2, CPP_TYPES); }
+  function highlightGo(src) { return highlightLang(src, GO_KEYWORDS, GO_KW2, GO_TYPES); }
 
   var codeEl = document.getElementById("code");
   var hlEl = document.getElementById("codeHighlight");
+  var codeIo = document.getElementById("codeIo");
+  var langMessage = document.getElementById("langMessage");
+  var out = document.getElementById("output");
+  var statusEl = document.getElementById("status");
+  var ver = document.getElementById("ver");
+  var runBtn = document.getElementById("run");
+  var clearBtn = document.getElementById("clear");
+  var moduleList = document.getElementById("module-list");
+
+  function langLabel(lang) {
+    return lang === "cpp" ? "C++" : lang === "go" ? "Go" : "Rust";
+  }
+
   function updateCodeHighlight() {
     if (!codeEl || !hlEl) return;
-    hlEl.innerHTML = highlightRust(codeEl.value) + "\n";
+    var fn = currentLang === "cpp" ? highlightCpp : currentLang === "go" ? highlightGo : highlightRust;
+    hlEl.innerHTML = fn(codeEl.value) + "\n";
   }
   function syncCodeScroll() {
     if (!codeEl || !hlEl) return;
@@ -242,139 +321,277 @@
     updateCodeHighlight();
   }
 
-
-  function renderNotes(name) {
+  function renderNotes(sample, lang) {
     var title = document.getElementById("noteTitle");
     var list = document.getElementById("notes");
-    title.textContent = "Penjelasan: " + name;
+    var entry = sample.languages[lang];
+    var items = entry && entry.notes && entry.notes.length ? entry.notes : [];
+    if (!items.length) {
+      var na = sample.na && sample.na[lang];
+      items = [na || ("Belum ada penjelasan untuk bahasa " + langLabel(lang) + ".")];
+    }
+    title.textContent = "Penjelasan (" + langLabel(lang) + "): " + displayTitle(sample.title);
     list.textContent = "";
-    var items = NOTES[name] || ["Belum ada penjelasan untuk contoh ini."];
-    for (var i = 0; i < items.length; i++) {
+    items.forEach(function (it) {
       var li = document.createElement("li");
-      li.textContent = items[i];
+      li.textContent = it;
       list.appendChild(li);
+    });
+  }
+
+  function updateGuide(sample) {
+    var g = document.getElementById("module-guide");
+    var title = document.getElementById("modTitle");
+    var content = document.getElementById("modContent");
+    var data = sample.guide;
+    if (data && data.title) {
+      g.style.display = "block";
+      title.textContent = displayTitle(data.title);
+      var steps = Array.isArray(data.steps) ? data.steps : [];
+      content.innerHTML = "<ol>" + steps.map(function (s) {
+        return "<li>" + escHtml(String(s).replace(/^\d+\.\s+/, "")) + "</li>";
+      }).join("") + "</ol>";
+    } else {
+      g.style.display = "block";
+      title.textContent = "Panduan: " + displayTitle(sample.title);
+      content.innerHTML = "<ol><li>Baca penjelasan di panel sebelah</li><li>Ubah nilai literal lalu jalankan</li><li>Bandingkan output antar bahasa</li></ol>";
     }
   }
 
-  var code = document.getElementById("code");
-    var out = document.getElementById("output");
-    var statusEl = document.getElementById("status");
-    var ver = document.getElementById("ver");
-
-    function loadSample(name) {
-      if (!SAMPLES[name]) return;
-      code.value = SAMPLES[name];
+  function setLanguage(lang) {
+    if (!current) return;
+    currentLang = ["rust", "cpp", "go"].indexOf(lang) !== -1 ? lang : "rust";
+    var entry = current.languages[currentLang];
+    var na = current.na && current.na[currentLang];
+    var tabs = document.querySelectorAll(".lang-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      var l = t.getAttribute("data-lang");
+      var tEntry = current.languages[l];
+      var tNa = current.na && current.na[l];
+      t.classList.toggle("active", l === currentLang);
+      t.classList.toggle("is-na", !tEntry && !!tNa);
+      t.classList.toggle("is-pending", !tEntry && !tNa);
+    }
+    renderNotes(current, currentLang);
+    if (entry) {
+      codeIo.style.display = "";
+      langMessage.style.display = "none";
+      langMessage.textContent = "";
+      codeEl.value = entry.code;
       updateCodeHighlight();
-      statusEl.textContent = "Contoh dimuat.";
-      statusEl.className = "";
-      renderNotes(name);
-      updateGuide(name);
-      var buttons = document.querySelectorAll(".mod-btn");
-      for (var i = 0; i < buttons.length; i++) {
-        if (buttons[i].textContent === name) {
-          buttons[i].classList.add("active");
-          // buka grup yang memuat contoh ini agar item aktif selalu terlihat
-          var group = buttons[i].closest("details.mod-group");
-          if (group) group.open = true;
-        } else {
-          buttons[i].classList.remove("active");
+      runBtn.disabled = false;
+      setStatus(langLabel(currentLang) + " dimuat.");
+    } else {
+      codeIo.style.display = "none";
+      langMessage.style.display = "block";
+      langMessage.textContent = "";
+      var strong = document.createElement("strong");
+      strong.textContent = "N/A — " + langLabel(currentLang);
+      langMessage.appendChild(strong);
+      var p = document.createElement("p");
+      p.textContent = na || ("Bahasa " + langLabel(currentLang) + " tidak mendukung sample ini.");
+      langMessage.appendChild(p);
+      runBtn.disabled = true;
+      setStatus("N/A — " + langLabel(currentLang) + ".", "err");
+    }
+    updateGuide(current);
+  }
+
+  function updateActiveButtons(name) {
+    var active = name || (current && (current.display || current.title));
+    var buttons = document.querySelectorAll(".mod-btn");
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].textContent === active) {
+        buttons[i].classList.add("active");
+        var level = buttons[i].closest("details.mod-level");
+        if (level) {
+          level.open = true;
+          var top = level.parentElement ? level.parentElement.closest("details.mod-group") : null;
+          if (top) top.open = true;
         }
+      } else {
+        buttons[i].classList.remove("active");
       }
     }
+  }
 
-  var moduleList = document.getElementById("module-list");
-  function makeGroup(title, names, open) {
+  function loadSample(name) {
+    if (!SAMPLES[name]) return;
+    current = SAMPLES[name];
+    var langs = current.languages || {};
+    currentLang = langs.rust ? "rust" : Object.keys(langs)[0] || "rust";
+    setLanguage(currentLang);
+    updateActiveButtons(name);
+  }
+
+  function makeButton(name) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "mod-btn";
+    b.textContent = name;
+    b.title = SAMPLES[name].topic || "Sample";
+    b.addEventListener("click", function () { loadSample(name); });
+    return b;
+  }
+
+  function makeLevelGroup(title, names, open, tip, key) {
     var d = document.createElement("details");
-    d.className = "mod-group";
+    d.className = "mod-group mod-level";
     d.open = open;
+    if (key) d.dataset.key = key;
     var summary = document.createElement("summary");
     summary.textContent = title;
-    var cnt = document.createElement("span");
-    cnt.className = "cnt";
-    cnt.textContent = "(" + names.length + ")";
-    summary.appendChild(cnt);
-    summary.setAttribute("aria-label", title + ", " + names.length + " item");
+    if (tip) summary.title = tip;
+    summary.setAttribute("aria-label", title);
     d.appendChild(summary);
     var wrap = document.createElement("div");
     wrap.className = "mod-items";
-    names.forEach(function (name) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "mod-btn";
-      b.textContent = name;
-      b.addEventListener("click", function () { loadSample(name); });
-      wrap.appendChild(b);
-    });
+    names.forEach(function (name) { wrap.appendChild(makeButton(name)); });
     d.appendChild(wrap);
-    // keyboard: Enter/Space di summary memuat ulang state browser, tapi kita
-    // pasang eksplisit supaya konsisten lintas browser
     summary.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         d.open = !d.open;
       }
     });
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      var parent = d.parentElement;
+      if (!parent) return;
+      Array.prototype.forEach.call(parent.children, function (sibling) {
+        if (sibling !== d && sibling.classList.contains("mod-level")) sibling.open = false;
+      });
+    });
+    return d;
+  }
+
+  function makeGroup(title, levels, open, tip, key) {
+    var d = document.createElement("details");
+    d.className = "mod-group";
+    d.open = open;
+    if (key) d.dataset.key = key;
+    var summary = document.createElement("summary");
+    summary.textContent = title;
+    if (tip) summary.title = tip;
+    summary.setAttribute("aria-label", title);
+    d.appendChild(summary);
+    var wrap = document.createElement("div");
+    wrap.className = "mod-items";
+    levels.forEach(function (l) {
+      wrap.appendChild(makeLevelGroup(l.label, l.names, l.open, l.tip, key + ":" + l.label));
+    });
+    d.appendChild(wrap);
+    summary.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        d.open = !d.open;
+      }
+    });
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      Array.prototype.forEach.call(moduleList.children, function (sibling) {
+        if (sibling !== d && sibling.classList.contains("mod-group")) sibling.open = false;
+      });
+    });
     return d;
   }
 
   function buildModuleList(preferred) {
-    var wasOpen = [].map.call(moduleList.querySelectorAll("details"), function (d) { return d.open; });
+    var openState = {};
+    Array.prototype.forEach.call(moduleList.querySelectorAll("details.mod-group"), function (d) {
+      if (d.dataset.key) openState[d.dataset.key] = d.open;
+    });
     moduleList.textContent = "";
     var names = Object.keys(SAMPLES);
-    var sample = names.filter(function (n) { return !ADVANCED[n]; });
-    var mod = names.filter(function (n) { return ADVANCED[n]; });
+    var groups = [
+      {
+        key: "core",
+        label: "Sample",
+        open: true,
+        tip: "Contoh Rust + perbandingan C++/Go",
+        levels: [
+          { label: "Base", min: 1, max: 1, open: true, tip: "Level dasar" },
+          { label: "Core to Advance", min: 2, max: 3, open: false, tip: "Level menengah–lanjutan" },
+          { label: "Advance", min: 4, max: 4, open: false, tip: "Level lanjutan" }
+        ]
+      },
+      {
+        key: "modul-09",
+        label: "Modul Lanjutan",
+        open: false,
+        tip: "Modul lanjutan",
+        levels: [
+          { label: "Base", min: 1, max: 1, open: false, tip: "Level dasar" },
+          { label: "Core to Advance", min: 2, max: 3, open: false, tip: "Level menengah–lanjutan" },
+          { label: "Advance", min: 4, max: 4, open: false, tip: "Level lanjutan" }
+        ]
+      }
+    ];
     var activeName = preferred || (document.querySelector(".mod-btn.active") || {}).textContent;
-    var sampleGroup = makeGroup("Sample", sample, true);
-    var modGroup = makeGroup("Modul 09", mod, false);
-    modGroup.querySelector("summary").title = "Modul 09-advanced (" + mod.length + " sample)";
-    if (wasOpen.length > 1) {
-      // pertahankan status open/closed dari render sebelumnya
-      if (wasOpen[0] !== undefined) sampleGroup.open = wasOpen[0];
-      if (wasOpen[1] !== undefined) modGroup.open = wasOpen[1];
-    } else if (activeName) {
-      // load pertama: buka grup yang memuat contoh aktif
-      if (mod.indexOf(activeName) !== -1) modGroup.open = true;
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      var all = names.filter(function (n) {
+        return SAMPLES[n].group === g.key || (g.key === "core" && SAMPLES[n].group === "compare");
+      });
+      if (!all.length) continue;
+      var levels = [];
+      g.levels.forEach(function (l) {
+        var list = all.filter(function (n) {
+          var lv = SAMPLES[n].level || 1;
+          return lv >= l.min && lv <= l.max;
+        }).sort(function (a, b) {
+          return (SAMPLES[a].level || 1) - (SAMPLES[b].level || 1) || SAMPLES[a].display.localeCompare(SAMPLES[b].display);
+        });
+        if (!list.length) return;
+        var key = g.key + ":" + l.label;
+        var wasOpen = openState[key];
+        levels.push({
+          label: l.label,
+          names: list,
+          open: wasOpen !== undefined ? wasOpen : l.open,
+          tip: l.tip
+        });
+      });
+      var el = makeGroup(g.label, levels, g.open, g.tip, g.key);
+      if (openState[g.key] !== undefined) el.open = openState[g.key];
+      if (activeName) {
+        var activeBtn = null;
+        Array.prototype.forEach.call(el.querySelectorAll(".mod-btn"), function (b) {
+          if (b.textContent === activeName) activeBtn = b;
+        });
+        if (activeBtn) {
+          var level = activeBtn.closest("details.mod-level");
+          if (level) level.open = true;
+          el.open = true;
+        }
+      }
+      moduleList.appendChild(el);
     }
-    if (sample.length) moduleList.appendChild(sampleGroup);
-    if (mod.length) moduleList.appendChild(modGroup);
   }
+
+  function displayTitle(title) {
+    return String(title || "").replace(/^\s*\d+\s*[-–.]?\s*/, "");
+  }
+
   async function loadSamples() {
     try {
       var res = await fetch("/api/samples");
       if (!res.ok) throw new Error("HTTP " + res.status);
       var data = await res.json();
-      var list = data.samples || [];
+      SAMPLES = {};
+      var list = (data.samples || []).filter(function (s) { return !HIDDEN_CORE.has(s.id); });
       list.forEach(function (s) {
-        SAMPLES[s.title] = s.code || "";
-        NOTES[s.title] = s.notes || [];
-        if (s.guide && s.guide.title) MODULE_GUIDES[s.title] = s.guide;
-        if (s.group === "modul-09") ADVANCED[s.title] = true;
+        s.display = displayTitle(s.title);
+        SAMPLES[s.display] = s;
       });
       buildModuleList(null);
-      if (list.length) loadSample(list[0].title);
+      var preferred = list.filter(function (s) { return s.id === "compare/01-hello-world"; })[0];
+      if (preferred) loadSample(preferred.display);
+      else if (list.length) loadSample(list[0].display);
       else setStatus("Tidak ada sample.", "err");
     } catch (err) {
       setStatus("Gagal memuat sample: " + err.message, "err");
-    }
-  }
-
-  loadSamples();
-
-  function updateGuide(name) {
-    var g = document.getElementById("module-guide");
-    var title = document.getElementById("modTitle");
-    var content = document.getElementById("modContent");
-    var data = MODULE_GUIDES[name];
-    if (data) {
-      g.style.display = "block";
-      title.textContent = data.title;
-      content.innerHTML = "<ol>" +    data.steps.map(s => "<li>"+s.replace(/^\d+\.\s+/, "")+"</li>").join("") + "</ol>";
-    } else if (NOTES[name] && NOTES[name].length) {
-      g.style.display = "block";
-      title.textContent = "Modul 09-advanced: " + name;
-      content.innerHTML = "<ol><li>Baca urutan penjelasan di panel Penjelasan</li><li>Coba ubah nilai literal lalu jalankan ulang</li><li>Perhatikan output yang berubah</li></ol>";
-    } else {
-      g.style.display = "none";
     }
   }
 
@@ -384,32 +601,43 @@
   }
 
   function run() {
-    if (!code.value.trim()) {
+    if (!current) return;
+    var entry = current.languages[currentLang];
+    if (!entry) {
+      setStatus("Bahasa ini N/A; pilih Rust, C++, atau Go yang tersedia.", "err");
+      return;
+    }
+    if (!codeEl.value.trim()) {
       out.classList.add("err");
       out.textContent = "Kode kosong.";
       setStatus("Kode kosong.", "err");
       return;
     }
-    setStatus("Mengompilasi…");
+    setStatus("Mengompilasi " + langLabel(currentLang) + "…");
     out.classList.remove("err");
     out.textContent = "…";
 
     fetch("/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: code.value }),
+      body: JSON.stringify({ code: codeEl.value, lang: currentLang }),
     })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var text = (d.stdout || "");
+        var text = d.stdout || "";
         if (d.stderr) text += (text ? "\n" : "") + d.stderr;
         if (!text.trim()) text = "(tidak ada output)";
         out.textContent = text;
         out.classList.toggle("err", !d.ok);
-        if (!d.ok) setStatus("Kompilasi gagal.", "err");
-        else if (d.code === 0) setStatus("Selesai dalam " + d.ms + " ms.", "ok");
-        else if (d.code === -1) setStatus("Dihentikan (batas 5 detik).", "err");
-        else setStatus("Program selesai dengan kode " + d.code + " (" + d.ms + " ms).", "");
+        if (!d.ok) {
+          setStatus(/tidak ditemukan/i.test(d.stderr) ? "Compiler tidak ditemukan." : "Kompilasi gagal.", "err");
+        } else if (d.code === 0) {
+          setStatus(langLabel(currentLang) + " selesai dalam " + d.ms + " ms.", "ok");
+        } else if (d.code === -1) {
+          setStatus("Dihentikan (batas waktu).", "err");
+        } else {
+          setStatus(langLabel(currentLang) + " selesai dengan kode " + d.code + " (" + d.ms + " ms).", "");
+        }
       })
       .catch(function (e) {
         out.classList.add("err");
@@ -418,13 +646,22 @@
       });
   }
 
-  document.getElementById("run").addEventListener("click", run);
-  document.getElementById("clear").addEventListener("click", function () {
-    code.value = "";
+  runBtn.addEventListener("click", run);
+  clearBtn.addEventListener("click", function () {
+    if (!current) return;
+    codeEl.value = "";
     updateCodeHighlight();
     out.textContent = "";
     out.classList.remove("err");
     setStatus("Siap.");
+  });
+  document.querySelectorAll(".lang-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (!current) return;
+      var lang = t.getAttribute("data-lang");
+      if (lang === currentLang) return;
+      setLanguage(lang);
+    });
   });
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
@@ -433,9 +670,20 @@
   fetch("/version")
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      ver.textContent = d.found ? (d.rustc || "rustc siap") : "rustc tidak ditemukan";
+      var parts = [];
+      if (d.rust && d.rust.found) parts.push("rustc");
+      if (d.cpp && d.cpp.found) parts.push("C++");
+      if (d.go && d.go.found) parts.push("go");
+      ver.textContent = parts.length ? parts.join(" · ") : "tidak ada compiler";
+      ver.title = [
+        d.rust && d.rust.found ? "rustc " + d.rust.version : "rustc tidak ada",
+        d.cpp && d.cpp.found ? "C++ " + d.cpp.version : "C++ tidak ada",
+        d.go && d.go.found ? "go " + d.go.version : "go tidak ada",
+      ].join(" | ");
     })
     .catch(function () { ver.textContent = "server tidak terdeteksi"; });
+
+  loadSamples();
 </script>
 </body>
 </html>

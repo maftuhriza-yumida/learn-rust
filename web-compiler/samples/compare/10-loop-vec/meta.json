@@ -1,0 +1,35 @@
+{
+  "id": "compare/10-loop-vec",
+  "title": "10 Loop & Vec (advanced)",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Loop + koleksi Vec",
+  "level": 2,
+  "guide": {
+    "title": "Modul 02: Koleksi & Loop — comparison",
+    "steps": [
+      "Pahami `Vec<T>` di heap",
+      "Gunakan `iter()` untuk akses immutable",
+      "Gunakan `enumerate()` untuk mendapatkan index & value"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Vec<T> — vektor (array panjang bervariasi).",
+      "iter() — iterasi referensi; enumerate() — beri indeks.",
+      "for (i, v) in ... — pattern saat membongkar tuple.",
+      "println!(\"{total}\") — inline format argumen (Rust 1.58+)."
+    ],
+    "cpp": [
+      "std::vector<int> untuk koleksi berukuran berubah.",
+      "Range-for untuk membaca; index manual saat butuh posisi.",
+      "Jumlah diakumulasikan manual (tidak ada reduce di C++17)."
+    ],
+    "go": [
+      "slice []int mirip Vec; cap/length bisa berbeda.",
+      "for _, v := range untuk membaca; range index untuk posisi.",
+      "fmt.Println(\"jumlah =\", total) menambah spasi antara argumen."
+    ]
+  },
+  "na": {}
+}

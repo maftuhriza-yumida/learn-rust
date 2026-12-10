@@ -1,0 +1,35 @@
+{
+  "id": "compare/16-generics-templates",
+  "title": "16 Generics & Templates",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Generic type, bounds, templates",
+  "level": 3,
+  "guide": {
+    "title": "Modul 11: Generics — comparison",
+    "steps": [
+      "Definisikan `struct<T>`",
+      "Gunakan trait bounds untuk batasi tipe",
+      "`impl<T>` untuk implementasi generik"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "struct Stack<T> — tipe parameter.",
+      "impl<T> Stack<T> — impl untuk semua T.",
+      "T: PartialOrd + Copy — batas trait (butuh operator >).",
+      "&[T] — slice, diterima array maupun Vec."
+    ],
+    "cpp": [
+      "template <typename T> Stack; std::optional untuk pop/peek.",
+      "template <typename T> largest; butuh operator > (T terbanding).",
+      "std::boolalpha menampilkan false/true; vector untuk penyimpan."
+    ],
+    "go": [
+      "type Stack[T any] dengan metode generik; append untuk push.",
+      "pop/peek mengembalikan (T, bool) karena Go tanpa Option.",
+      "largest[T cmp.Ordered] memakai batas ordered dari paket cmp."
+    ]
+  },
+  "na": {}
+}

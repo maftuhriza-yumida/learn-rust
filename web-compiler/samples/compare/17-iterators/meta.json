@@ -1,0 +1,35 @@
+{
+  "id": "compare/17-iterators",
+  "title": "17 Iterator Adapters",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Iterator pipeline: filter/map/collect/chain",
+  "level": 3,
+  "guide": {
+    "title": "Modul 13: Functional Rust — comparison",
+    "steps": [
+      "`map`, `filter`, `fold` untuk pipeline data",
+      "Iterator bersifat *lazy* (perlu `collect`)",
+      "Pakai `into_iter()` jika ingin konsumsi data"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "iter() = &, iter_mut() = &mut, into_iter() = nilai.",
+      "filter -> map -> collect: lazy, dihitung saat collect.",
+      "sum / max / unwrap — konsumen iterator.",
+      "chain — gabung dua iterator; join(\" \") — rangkas string."
+    ],
+    "cpp": [
+      "std::accumulate/max_element memakai iterator; loop eksplisit untuk filter/map.",
+      "printVec generic mencetak vector dengan format koma seperti Rust {:?}.",
+      "C++17 tidak memiliki std::views (C++20); algoritma dan loop dipakai."
+    ],
+    "go": [
+      "iter.Seq + range-over-func untuk filter/map/collect yang lazy.",
+      "collect mengubah seq menjadi slice; commaInts mempertahankan format Rust.",
+      "Go 1.23+ punya iter; versi ini memakai iter.Seq, bukan loop sederhana."
+    ]
+  },
+  "na": {}
+}

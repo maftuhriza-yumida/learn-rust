@@ -1,0 +1,34 @@
+{
+  "id": "compare/24-lifetimes",
+  "title": "24 Lifetimes",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Lifetime referensi",
+  "level": 4,
+  "guide": {
+    "title": "Lifetimes: referensi dan masa pakai",
+    "steps": [
+      "1. Lihat struktur Excerpt menyimpan referensi.",
+      "2. Jalankan part dan longest.",
+      "3. Bandingkan referensi/string di C++/Go."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Lifetime `'a` mengikat referensi yang dipakai.",
+      "Excerpt menyimpan referensi ke text.",
+      "Fungsi mengembalikan referensi dengan lifetime sama."
+    ],
+    "cpp": [
+      "Referensi `const std::string&` menggantikan lifetime annotation.",
+      "std::string menyimpan data; fungsi mengembalikan string.",
+      "Tidak ada annotation lifetime eksplisit."
+    ],
+    "go": [
+      "String adalah nilai; tidak ada referensi/lifetime.",
+      "Fungsi mengembalikan string baru.",
+      "Slice `text[:1]` untuk karakter pertama."
+    ]
+  },
+  "na": {}
+}

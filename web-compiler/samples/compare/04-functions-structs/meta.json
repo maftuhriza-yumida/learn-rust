@@ -1,0 +1,33 @@
+{
+  "id": "compare/04-functions-structs",
+  "title": "04 Fungsi, Struct & Metode",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Fungsi, struct, method",
+  "guide": {
+    "title": "Struct, method dan fungsi",
+    "steps": [
+      "1. Bandingkan struct + impl (Rust), struct + method (C++), type + method (Go).",
+      "2. Perhatikan receiver &self, this implisit, dan r Rect.",
+      "3. Jalankan; output area = 50 harus sama."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "struct mendefinisikan tipe; impl memuat metode.",
+      "&self adalah borrow immutable; metode mengembalikan u32.",
+      "Fungsi dipanggil dengan notasi r.area()."
+    ],
+    "cpp": [
+      "struct dengan method area(); default public.",
+      "Rect r{10, 5} adalah aggregate initialization.",
+      "Method memakai this secara implisit."
+    ],
+    "go": [
+      "type Rect struct mendefinisikan tipe.",
+      "Method dengan receiver func (r Rect) area(); r adalah salinan.",
+      "Dua field ditulis dalam satu baris: width, height int."
+    ]
+  },
+  "na": {}
+}

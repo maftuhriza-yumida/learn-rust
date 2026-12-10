@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Rust tidak punya class inheritance atau extends; status ke keluarga dipakai composition.",
-    "Supertrait (trait Auditable: Entity) memaksazia tipe memiliki metode turunan.",
-    "Composition: struct punya field lain (User has-a Base), bukan mewarisi field.",
-    "Enum untuk varian yang saling eksklusif; match memaksa penanganan semua kasus.",
-    "Ini pengganti pola is-a: pakai trait untuk behavior, composition untuk state."
-  ]
+  "notes": {
+    "rust": [
+      "Rust tidak punya class inheritance atau extends; status ke keluarga dipakai composition.",
+      "Supertrait (trait Auditable: Entity) memaksazia tipe memiliki metode turunan.",
+      "Composition: struct punya field lain (User has-a Base), bukan mewarisi field.",
+      "Enum untuk varian yang saling eksklusif; match memaksa penanganan semua kasus.",
+      "Ini pengganti pola is-a: pakai trait untuk behavior, composition untuk state."
+    ],
+    "cpp": [
+      "Base disusun sebagai komposisi di User; Entity/Auditable adalah interface abstrak.",
+      "User menerapkan id/created_at dan display; tidak ada pewarisan kelas.",
+      "Shape2 memakai enum/kind + area() untuk varian tertutup."
+    ],
+    "go": [
+      "User memiliki Base (komposisi) dan memenuhi interface Entity/Auditable.",
+      "Interface dan method menyimulasikan supertrait; tidak ada inheritance.",
+      "Shape2 dengan Kind/Value dan Area() mensimulasikan enum tertutup."
+    ]
+  },
+  "na": {}
 }

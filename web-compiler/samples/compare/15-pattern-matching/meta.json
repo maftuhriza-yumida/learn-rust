@@ -1,0 +1,37 @@
+{
+  "id": "compare/15-pattern-matching",
+  "title": "15 Pattern Matching (advanced)",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Pattern, destructuring, guard, range",
+  "level": 3,
+  "guide": {
+    "title": "Modul 10: Advanced Patterns — comparison",
+    "steps": [
+      "Destructure nested struct/enum",
+      "Gunakan `if` guards untuk kondisi tambahan",
+      "Pakai range patterns `..=`"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "let Point { x, y } = p; — destructuring struct.",
+      "i if i < 0 => — guard (pola plus kondisi).",
+      "1..=9 — range pattern inklusif.",
+      "(0, _) — _ = nilai tidak peduli.",
+      "Some(Point { x, y }) if x == y — pola bertingkat + guard.",
+      "for (a, b) in pairs — array di-iterasi by value (edition 2021)."
+    ],
+    "cpp": [
+      "structured binding for (const auto& [a,b]) mirip destructuring.",
+      "std::optional menggantikan Option; *value untuk dereference.",
+      "if/else if menggantikan match + guard; range manual."
+    ],
+    "go": [
+      "struct Point; akses field langsung (tidak ada destructuring pattern).",
+      "value := 7 adalah zero-value idiom, bukan Option.",
+      "switch dengan case kondisional menggantikan match/guard."
+    ]
+  },
+  "na": {}
+}

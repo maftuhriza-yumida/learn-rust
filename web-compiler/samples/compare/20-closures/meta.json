@@ -1,0 +1,34 @@
+{
+  "id": "compare/20-closures",
+  "title": "20 Closures",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Closure, capture, iterator",
+  "level": 3,
+  "guide": {
+    "title": "Closures: capture dan iterator",
+    "steps": [
+      "1. Lihat closure yang menangkap `base` dan `name`.",
+      "2. Perhatikan transformasi map dan penjumlahan.",
+      "3. Bandingkan cara C++/Go merepresentasikan closure."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Closure menangkap lingkungan (`base`, `name`).",
+      "Closure `move` memindahkan pemilik ke closure.",
+      "Iterator map/sum dipakai untuk transformasi."
+    ],
+    "cpp": [
+      "Lambda menangkap nilai dengan `[base]`/`[name]`.",
+      "std::vector dan loop untuk transformasi.",
+      "Cetak daftar manual dengan koma."
+    ],
+    "go": [
+      "Closure menangkap variabel luar.",
+      "Loop untuk transformasi slice.",
+      "strings.Join untuk format daftar."
+    ]
+  },
+  "na": {}
+}

@@ -1,0 +1,33 @@
+{
+  "id": "compare/03-control-flow",
+  "title": "03 Percabangan & Loop",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "If/match, for, while",
+  "guide": {
+    "title": "Percabangan dan loop",
+    "steps": [
+      "1. Rust if tanpa kurung wajib; C++ dan Go memakai kurung.",
+      "2. Rust pakai 1..=10; C++ punya for tiga bagian; Go satu for.",
+      "3. Jalankan; output sum = 30 harus sama."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "for i in 1..=10 inklusif nilai 10.",
+      "if butuh ekspresi boolean; sum butuh let mut.",
+      "Rust tidak punya while true; pakai loop atau while."
+    ],
+    "cpp": [
+      "for (init; kondisi; increment) adalah bentuk klasik.",
+      "if memakai kurung dan kondisi boolean.",
+      "std::cout untuk output teks dan nilai."
+    ],
+    "go": [
+      "Go hanya punya for; bentuk init; kondisi; post.",
+      "Tidak ada while; gunakan for tanpa kondisi.",
+      "i%2 adalah sisa bagi; Go memakai i++ bukan i = i + 1."
+    ]
+  },
+  "na": {}
+}

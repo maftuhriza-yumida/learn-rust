@@ -1,0 +1,35 @@
+{
+  "id": "compare/12-traits",
+  "title": "12 Traits & Abstraction",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Trait, default method, generic bound",
+  "level": 3,
+  "guide": {
+    "title": "Modul 07: Abstraksi (Trait) — comparison",
+    "steps": [
+      "Definisikan kontrak perilaku di `trait`",
+      "`impl Trait for Type` untuk implementasi",
+      "Gunakan generic bound `T: Trait`"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "trait — kontrak daftar metode.",
+      "impl Shape for Circle — implement trait untuk tipe.",
+      "Method dengan body = default, boleh ditimpa.",
+      "T: Shape — trait bound; dispatch statis (teroptimasi)."
+    ],
+    "cpp": [
+      "abstract class Shape dengan pure virtual area(); name() punya default.",
+      "Circle/Square turunan; vektor berisi base pointer + virtual dispatch.",
+      "total_area menerima std::vector<Shape*> (polimorfisme runtime)."
+    ],
+    "go": [
+      "interface Shape dengan metode Area/Name; implement pada Circle/Square.",
+      "Slice []Shape menampung tipe berbeda (dispatch interface).",
+      "totalArea iterasi interface; Go tidak ada generic bound di sini."
+    ]
+  },
+  "na": {}
+}

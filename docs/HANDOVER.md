@@ -1,7 +1,7 @@
 # Handover — LearnRust
 
-**Status:** jalur belajar 10 modul + playground web (30 sample) + aplikasi TaskBoard.
-**Update:** 4 Desember 2026
+**Status:** jalur belajar 10 modul + playground web (54 sample, 36 unik di sidebar) + aplikasi TaskBoard.
+**Update:** 9 Desember 2026
 **Upstream:** `https://github.com/yumida/learn-rust`
 **Fork:** `https://github.com/maftuhriza-yumida/learn-rust`
 **PR aktif:** [#1 — Add advanced Rust playground and TaskBoard app](https://github.com/yumida/learn-rust/pull/1)
@@ -69,9 +69,13 @@ cd web-compiler
 node server.js
 ```
 
-Buka `http://127.0.0.1:7878/`. Server hanya bind `127.0.0.1`, menjalankan `rustc`
-lokal, dan memuat 30 sample dari `/api/samples` (18 di `web-compiler/samples/core`
-dan 12 di `09-advanced/samples`).
+Buka `http://127.0.0.1:7878/`. Server hanya bind `127.0.0.1`, menjalankan
+`rustc`/C++ (`g++`/`clang++` atau MSVC `cl.exe`)/`go` lokal, dan memuat 54 sample dari `/api/samples`: 18 inti + 24 perbandingan di
+`web-compiler/samples/core` dan `web-compiler/samples/compare`, serta 12 di
+`09-advanced/samples`. Contoh perbandingan ikut grup **Sample** di sidebar (tanpa grup Comparison terpisah); tiap contoh menampilkan tab Rust/C++/Go
+dengan output identik; bahasa tanpa pendekatan setara menampilkan N/A. Sidebar punya submenu level Base, Core to Advance, Advance; label tanpa nomor/jumlah.
+Semua 18 sample core (Hello World, Loop & Vec, Ownership, Struct & impl, Traits, Trait Objects, Enum Data, Pattern Matching, Generics, Iterators, Smart Pointers, Match, Result, Closures, Custom Error, Operator Overloading, Concurrency, Lifetimes) disembunyikan dari sidebar
+karena sudah ada versi perbandingan; API tetap mengembalikan 54 (36 unik: 24 Sample + 12 Modul Lanjutan).
 
 ### Aplikasi 10
 
@@ -167,14 +171,17 @@ Catatan dokumentasi modul:
 ### Arsitektur
 
 - `web-compiler/server.js`: HTTP statis untuk `index.html`, endpoint `/run`
-  (menulis kode ke temp, memanggil `rustc --edition 2021 -O`, menjalankan exe
-  dengan batas 5 detik), `version`, dan `/api/samples`.
-- `/api/samples` membaca dua root sample: `web-compiler/samples/core/` (18)
-  dan `09-advanced/samples/` (12). Tiap sample adalah folder `main.rs` +
-  `meta.json`; server mengembalikan { id, title, group, groupLabel, topic, code, notes, guide }.
+  (menerima `{code, lang}`; `lang` = rust/cpp/go; menulis ke temp, memanggil
+  compiler sesuai bahasa, menjalankan hasil dengan batas waktu), `version`
+  (deteksi rustc/C++/go), dan `/api/samples`.
+- `/api/samples` membaca tiga root sample: `web-compiler/samples/core/` (18),
+  `09-advanced/samples/` (12), dan `web-compiler/samples/compare/` (24). Tiap
+  sample adalah folder `main.rs` +/atau `main.cpp` +/atau `main.go` + `meta.json`.
+  Server mengembalikan `languages` (code/notes per bahasa), `na` (alasan N/A),
+  `guide`, `level` (1–4), dan bidang lama `code`/`notes`.
 - `web-compiler/index.html`: UI saja, tanpa data tertanam. Satu fetch
-  `/api/samples`, lalu isi `SAMPLES`/`NOTES`/`MODULE_GUIDES`/`ADVANCED`,
-  rebuild grup, dan render notes. Total: 30 sample.
+  `/api/samples`, lalu sidebar 2 grup (Sample, Modul Lanjutan; compare ikut Sample),
+  tabs bahasa, panel N/A, notes, dan guide. Total: 54 sample (36 unik di sidebar).
 - Server membatasi output/waktu dan hanya bind loopback. Kode yang dijalankan adalah
   kode pengguna/trusted; jangan exposed ke internet.
 
@@ -182,7 +189,8 @@ Catatan dokumentasi modul:
 
 1. Buat `09-advanced/samples/NN-name/main.rs`: std-only, deterministic, tanpa
    `stdin`, tanpa file eksternal, output jelas, selesai < 5 detik. Tambahkan
-   komentar header yang menjelaskan konsep.
+   komentar header yang menjelaskan konsep. Bila sample punya padanan C++/Go,
+   tambahkan `main.cpp`/`main.go` dan `notes` object per bahasa.
 2. Tambah `09-advanced/samples/NN-name/meta.json`:
 
 ```json
@@ -192,6 +200,7 @@ Catatan dokumentasi modul:
   "group": "modul-09",
   "groupLabel": "Modul 09",
   "topic": "Judul singkat",
+  "level": 3,
   "guide": { "title": "Modul 09-advanced: 13 New Sample", "steps": ["Poin 1", "Poin 2"] },
   "notes": ["Poin 1", "Poin 2", "Poin 3"]
 }
@@ -203,13 +212,32 @@ Catatan dokumentasi modul:
 curl http://127.0.0.1:7878/api/samples
 ```
 
-Pastikan total sample bertambah (30 + N), POST kodenya ke `/run`, lalu buka
-playground: grup `Modul 09` harus menunjukkan sample baru, notes ter-render, dan
-Run memberi output. Perbarui tabel di `09-advanced/README.md` dan root README bila perlu.
+Pastikan total sample bertambah (54 + N), POST kodenya ke `/run`, lalu buka
+playground: grup `Modul Lanjutan` harus menunjukkan sample baru, notes ter-render, dan
+Run memberi output. Tambahkan `level` (1–4) di `meta.json` agar urutan level benar;
+tanpa `level`, server memakai peta default atau 1. Perbarui tabel di
+`09-advanced/README.md` dan root README bila perlu.
 
 Untuk sample inti, pakai pola yang sama di
 `web-compiler/samples/core/NN-name/` dengan `group: "core"` dan
 `groupLabel: "Sample"`; server otomatis menyatukan keduanya di `/api/samples`.
+
+### Menambah sample perbandingan
+
+1. Buat `web-compiler/samples/compare/NN-name/` dengan file bahasa yang relevan
+   (`main.rs`, `main.cpp`, `main.go`) dan `meta.json`.
+2. `meta.json` memakai `notes` object per bahasa; isi `na` object per bahasa
+   bila bahasa tidak punya pendekatan setara. Contoh lengkap lihat
+   `web-compiler/samples/compare/README.md`.
+3. Pastikan output semua bahasa sama; uji lewat `/run` dengan `lang` masing-masing:
+   ```bat
+   curl -s -X POST http://127.0.0.1:7878/run -H "Content-Type: application/json" -d "{\"code\":\"...\",\"lang\":\"go\"}"
+   ```
+4. Tambahkan `level` (1–4) di `meta.json`; UI mengurutkan per grup dari level terendah
+   dan mengelompokkan ke submenu Base/Core to Advance/Advance tanpa nomor/jumlah. Tanpa `level`, default 1.
+5. Refresh playground; grup Sample harus menunjukkan sample baru (contoh
+   perbandingan tidak punya menu terpisah), tabs, notes/guide, dan N/A yang benar.
+   Perbarui tabel di compare README.
 
 Jangan menambahkan crate ke sample playground; framework/database/package yang
 perlu crate dipraktikkan di `10-final-app` atau project Cargo terpisah.
@@ -349,7 +377,7 @@ cargo run -- delete <id>
   gunakan pesan ringkas, pastikan `git status` bersih dari file ikutan, dan jangan
   sertakan token/kredensial.
 - Verifikasi dengan perintah nyata, bukan asumsi. Laporkan pass/total (mis. 4/4,
-  12/12, 30 sample).
+  12/12, 54 sample / 70 run compare).
 
 ## 10. Git, PR, dan status
 
@@ -387,7 +415,7 @@ merge tanpa permintaan.
 | `cargo build --workspace` gagal setelah 09/10 ditambahkan ke root `members` | 09 tidak punya `Cargo.toml`; 10 punya `[workspace]` sendiri. 09 tetap sample; 10 standalone — jangan masukkan 09 ke root `members`. |
 | 08 build offline gagal karena `dependencies/` | `dependencies/` di-ignore; `cargo vendor` ulang, atau rename `.cargo/config.toml` untuk build online. |
 | Port 7878 sudah dipakai | Proses server lama: `netstat -ano | findstr :7878`, `taskkill /PID <pid> /F`, jalankan ulang `node server.js`. |
-| Sample tidak muncul di sidebar | Server belum menjalankan kode baru / `/api/samples` error. Cek `curl .../api/samples` (total 30); pastikan tiap folder punya `main.rs` + `meta.json`; restart server. |
+| Sample tidak muncul di sidebar | Server belum menjalankan kode baru / `/api/samples` error. Cek `curl .../api/samples` (total 54); pastikan tiap folder punya `main.rs` + `meta.json`; restart server. |
 | `git add` gagal di `nul` | File sampah; hapus, lalu add ulang. |
 | Error path `/c/Users/...` pada rustc/cargo | Tool native tidak menerjemahkan path MSYS; pakai `C:/...` (forward slash) untuk argumen native. |
 | Error `u64: ToSql/FromSql` di rusqlite | SQLite memakai i64; konversi id `as i64`/`as u64`. |
@@ -398,7 +426,7 @@ merge tanpa permintaan.
 
 ## 12. Menambahkan sesuatu — checklist
 
-**Sample playground:** folder `main.rs` + `meta.json` → `/api/samples` (30) → POST `/run`
+**Sample playground:** folder `main.rs` + `meta.json` → `/api/samples` (54; 36 unik di sidebar) → POST `/run`
 semua sample → browser (sidebar + notes + run) → perbarui 09 README/root README.
 
 **Modul belajar:** `NN-name/` dengan `Cargo.toml`, `README.md`, `src/main.rs`,
@@ -420,7 +448,7 @@ berubah, perbarui `agents/learn-rust/SKILL.md` dan skill terdaftar.
 1. Install Rust 1.100.1 + MSVC Build Tools; pastikan `rustc --version`/`cargo --version`.
 2. `git clone` (upstream atau fork), `cd LearnRust`.
 3. Playground: `cd web-compiler && node server.js`; buka `http://127.0.0.1:7878/`;
-   pastikan 30 sample dan jalankan satu sample 09.
+   pastikan 54 sample (36 unik di sidebar) dan jalankan satu sample 09.
 4. App: `cd 10-final-app && cargo test && cargo run`; uji `/health`, POST/GET/PATCH/DELETE
    `/tasks`.
 5. Modul: jalankan `shared/run_exercise.sh` atau `cargo run` per modul; 08 butuh

@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Cell: nilai Copy, mutabilitas di dalam nilai tanpa &mut (get/set).",
-    "RefCell: borrow dicek saat runtime (borrow/borrow_mut); panic kalau borrow bentrok.",
-    "Rc<RefCell<T>>: banyak pemilik single-thread dengan mutable bersama (hindari Rc cycle dengan Weak).",
-    "Arc<Mutex<T>>: shared multi-thread; lock() memberi akses terbatas.",
-    "Aturan compile time ( &mut eksklusif ) digeser ke runtime; gunakan sesuai kebutuhan."
-  ]
+  "notes": {
+    "rust": [
+      "Cell: nilai Copy, mutabilitas di dalam nilai tanpa &mut (get/set).",
+      "RefCell: borrow dicek saat runtime (borrow/borrow_mut); panic kalau borrow bentrok.",
+      "Rc<RefCell<T>>: banyak pemilik single-thread dengan mutable bersama (hindari Rc cycle dengan Weak).",
+      "Arc<Mutex<T>>: shared multi-thread; lock() memberi akses terbatas.",
+      "Aturan compile time ( &mut eksklusif ) digeser ke runtime; gunakan sesuai kebutuhan."
+    ],
+    "cpp": [
+      "hits dan vector log mensimulasikan Cell/RefCell state internal.",
+      "shared_ptr + mutex mensimulasikan Rc<RefCell>/Arc<Mutex> akses bersama.",
+      "Tiga jalur increment dan satu mutex menghasilkan counter 4."
+    ],
+    "go": [
+      "int64 + atomic mensimulasikan Cell/RefCell state internal.",
+      "shared int64 + atomic mensimulasikan Rc<RefCell>/Arc<Mutex> akses bersama.",
+      "sync.WaitGroup dan atomic menghasilkan counter 4."
+    ]
+  },
+  "na": {}
 }

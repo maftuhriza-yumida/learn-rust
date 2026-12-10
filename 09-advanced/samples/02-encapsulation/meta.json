@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Rust privat by default: item dan field hanya bisa diakses modulnya (dan anak modul).",
-    "pub membuka ke luar modul; pub(crate) terbatas crate; tidak ada protected.",
-    "Sealed trait (mod privat + trait pub) mencegah crate lain mengimplement trait.",
-    "Field private + constructor/metode pub = pola getter/setter dan invarian terjaga.",
-    "Tipe privat bisa disembunyikan di balik fungsi pub (secret_demo)."
-  ]
+  "notes": {
+    "rust": [
+      "Rust privat by default: item dan field hanya bisa diakses modulnya (dan anak modul).",
+      "pub membuka ke luar modul; pub(crate) terbatas crate; tidak ada protected.",
+      "Sealed trait (mod privat + trait pub) mencegah crate lain mengimplement trait.",
+      "Field private + constructor/metode pub = pola getter/setter dan invarian terjaga.",
+      "Tipe privat bisa disembunyikan di balik fungsi pub (secret_demo)."
+    ],
+    "cpp": [
+      "Kelas Account dengan field owner/balance privat; method public adalah batas akses.",
+      "Namespace bank dan class Secret mensimulasikan modul/private type.",
+      "deposit/withdraw menvalidasi dan mengubah state; audit mengembalikan ringkasan."
+    ],
+    "go": [
+      "Struct Account dengan field unexported dan method public mensimulasikan encapsulation.",
+      "NewAccount/Deposit/Withdraw memvalidasi; Audit/Balance membaca state.",
+      "Secret dan secretDemo menunjukkan tipe/helper yang tidak perlu publik."
+    ]
+  },
+  "na": {}
 }

@@ -1,0 +1,33 @@
+{
+  "id": "compare/01-hello-world",
+  "title": "01 Hello, World",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Output dasar",
+  "guide": {
+    "title": "Hello, World: identitas program",
+    "steps": [
+      "1. Bandingkan baris entrypoint: fn main, int main, func main.",
+      "2. Perhatikan cara mencetak: println!, std::cout, fmt.Println.",
+      "3. Jalankan tiap tab; pastikan output sama: Hello, World!"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "fn main() adalah titik masuk program.",
+      "println! adalah macro (tanda !); menambahkan newline.",
+      "String literal memakai tanda kutip dua."
+    ],
+    "cpp": [
+      "#include <iostream> memuat std::cout.",
+      "int main() adalah entrypoint; return 0 artinya sukses.",
+      "std::endl memberi newline dan flush."
+    ],
+    "go": [
+      "package main wajib untuk program eksekusi.",
+      "import \"fmt\" untuk fmt.Println.",
+      "func main() adalah entrypoint; Println menambahkan newline."
+    ]
+  },
+  "na": {}
+}

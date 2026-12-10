@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Arc<T> = atomic reference counting untuk pemilikan bersama multi-thread; clone naikkan count.",
-    "Cow<T> = Clone-on-Write: Borrowed kalau tidak perlu clone, Owned setelah modifikasi.",
-    "Deref menerjemahkan *x ke target; meniru pointeur (Box, String, Rc).",
-    "Deref tidak membuat inheritance; hati-hati ambiguitas metode.",
-    "Arc strong count menunjukkan jumlah pemilik saat ini."
-  ]
+  "notes": {
+    "rust": [
+      "Arc<T> = atomic reference counting untuk pemilikan bersama multi-thread; clone naikkan count.",
+      "Cow<T> = Clone-on-Write: Borrowed kalau tidak perlu clone, Owned setelah modifikasi.",
+      "Deref menerjemahkan *x ke target; meniru pointeur (Box, String, Rc).",
+      "Deref tidak membuat inheritance; hati-hati ambiguitas metode.",
+      "Arc strong count menunjukkan jumlah pemilik saat ini."
+    ],
+    "cpp": [
+      "unique_ptr/Box dan shared_ptr/Arc mensimulasikan kepemilikan tunggal/banyak.",
+      "Wrapper dengan operator* mensimulasikan Deref; Cow ditegakkan dengan string uppercase.",
+      "use_count menunjukkan 3 setelah dua clone; output sama."
+    ],
+    "go": [
+      "Pointer dan slice mensimulasikan Box/Arc; sharedSlice menghitung referensi.",
+      "Wrapper.Deref mensimulasikan Deref; strings.ToUpper mensimulasikan Cow.",
+      "Output sama; Go tidak punya Arc/Deref resmi, jadi dijelaskan di notes."
+    ]
+  },
+  "na": {}
 }

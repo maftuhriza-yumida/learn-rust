@@ -1,0 +1,33 @@
+{
+  "id": "compare/05-ownership-move",
+  "title": "05 Ownership & Move",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Ownership, move, copy",
+  "guide": {
+    "title": "Ownership, move dan copy",
+    "steps": [
+      "1. Rust: a dipindahkan ke c setelah clone; a tidak bisa dipakai lagi.",
+      "2. C++: std::move(a) memindahkan; b adalah salinan.",
+      "3. Go: string immutable value; tidak ada error move."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "String memakai kepemilikan heap; a pindah ke c, sehingga a invalid.",
+      "clone() membuat salinan mendalam.",
+      "Compiler mencegah use-after-move."
+    ],
+    "cpp": [
+      "std::string a = rust memakai heap; b adalah salinan.",
+      "std::move(a) merancang perpindahan; isi a tidak dipakai lagi.",
+      "Output rust rust / rust sama seperti Rust."
+    ],
+    "go": [
+      "String immutable; assignment menyalin header, data read-only.",
+      "Tidak ada move atau error after-move.",
+      "GC mengelola memori yang tidak terpakai."
+    ]
+  },
+  "na": {}
+}

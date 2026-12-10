@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Blanket impl impl<T: Display> Summary for T memberi implementasi ke banyak tipe sekaligus.",
-    "Trait bound T: Ord + Copy + Into<i32> membatasi operasi yang boleh dipakai.",
-    "where clause menulis bound panjang lebih terbaca; bisa dipakai untuk tipe kompleks.",
-    "Blanket impl kuat tapi bisa konflik dengan impl spesifik (overlap) — hati-hati.",
-    "combine<T> membuktikan generic function dengan Add<Output = T>."
-  ]
+  "notes": {
+    "rust": [
+      "Blanket impl impl<T: Display> Summary for T memberi implementasi ke banyak tipe sekaligus.",
+      "Trait bound T: Ord + Copy + Into<i32> membatasi operasi yang boleh dipakai.",
+      "where clause menulis bound panjang lebih terbaca; bisa dipakai untuk tipe kompleks.",
+      "Blanket impl kuat tapi bisa konflik dengan impl spesifik (overlap) — hati-hati.",
+      "combine<T> membuktikan generic function dengan Add<Output = T>."
+    ],
+    "cpp": [
+      "Template largest dan combine mensimulasikan generic/bounded trait.",
+      "Overload summarize(int)/summarize(Point) mirip blanket impl + Display.",
+      "Output sama; C++ tidak punya trait/blanket impl yang identik."
+    ],
+    "go": [
+      "Generik combine[T] dan type assertion summarize mensimulasikan generic/interface.",
+      "Struct Point dan method/fungsi summarize menyediakan Display analog.",
+      "Output sama; Go tidak punya trait/blanket impl yang identik."
+    ]
+  },
+  "na": {}
 }

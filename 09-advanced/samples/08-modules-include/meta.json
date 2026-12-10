@@ -12,11 +12,19 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "mod mendefinisikan modul; file modul memakai src/nama.rs atau src/nama/mod.rs.",
-    "pub/use mengontrol apa yang terlihat dan mempersingkat path; tidak ada preprocessor.",
-    "Modul privat tidak bisa diakses dari luar, tapi fungsi pub bisa membungkusnya.",
-    "include! memasukkan sumber file saat compile (jarang); include_str!/include_bytes! untuk data.",
-    "Di playground single-file, modul ditulis inline; di Cargo, pindah ke file modul."
-  ]
+  "notes": {
+    "rust": [
+      "mod mendefinisikan modul; file modul memakai src/nama.rs atau src/nama/mod.rs.",
+      "pub/use mengontrol apa yang terlihat dan mempersingkat path; tidak ada preprocessor.",
+      "Modul privat tidak bisa diakses dari luar, tapi fungsi pub bisa membungkusnya.",
+      "include! memasukkan sumber file saat compile (jarang); include_str!/include_bytes! untuk data.",
+      "Di playground single-file, modul ditulis inline; di Cargo, pindah ke file modul."
+    ],
+    "cpp": [],
+    "go": []
+  },
+  "na": {
+    "cpp": "C++ tidak mendukung modul multi-file/include di runner single-file ini; gunakan header/namespace di proyek lengkap.",
+    "go": "Go tidak mendukung package multi-file di runner single-file ini; gunakan module/package terpisah."
+  }
 }

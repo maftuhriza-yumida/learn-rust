@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Generics (T: Shape) = dispatch statis; compiler membuat salinan kode per tipe (monomorphization).",
-    "dyn Shape = trait object; dispatch runtime lewat v-tabel, butuh Box/referensi karena ukuran tidak pasti.",
-    "Enum + match = himpunan varian tertutup; compiler menolak match yang tidak lengkap (exhaustive).",
-    "Pilih generic untuk performa/statis, dyn untuk koleksi campuran, enum untuk variabel tertutup.",
-    "Box<dyn Shape> menaruh nilai di heap; &dyn Shape cukup borrow."
-  ]
+  "notes": {
+    "rust": [
+      "Generics (T: Shape) = dispatch statis; compiler membuat salinan kode per tipe (monomorphization).",
+      "dyn Shape = trait object; dispatch runtime lewat v-tabel, butuh Box/referensi karena ukuran tidak pasti.",
+      "Enum + match = himpunan varian tertutup; compiler menolak match yang tidak lengkap (exhaustive).",
+      "Pilih generic untuk performa/statis, dyn untuk koleksi campuran, enum untuk variabel tertutup.",
+      "Box<dyn Shape> menaruh nilai di heap; &dyn Shape cukup borrow."
+    ],
+    "cpp": [
+      "Abstraksi pakai kelas abstrak + virtual/override; v-tabel mirip dyn.",
+      "Template total_generic mensimulasikan dispatch statis/monomorphization.",
+      "Shape2 dengan enum/kind + area() mensimulasikan enum tertutup; output sama."
+    ],
+    "go": [
+      "Interface Shape + method Area/Name mirip trait object/dyn.",
+      "Generik totalGeneric[T Shape] mensimulasikan dispatch statis.",
+      "Slice struct Shape2 dengan Kind/Value mensimulasikan enum tertutup; output sama."
+    ]
+  },
+  "na": {}
 }

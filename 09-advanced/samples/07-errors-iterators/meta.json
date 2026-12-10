@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "enum error sendiri + impl Display + impl Error agar bisa pakai ? dan Box<dyn Error>.",
-    "map_err mengubah error std (ParseIntError) menjadi error domain.",
-    "? propagasi Err otomatis; let-else untuk Option dengan early return.",
-    "filter -> map -> collect lazy; fold untuk akumulator; find untuk elemen pertama.",
-    "matches! untuk uji pola singkat tanpa match besar."
-  ]
+  "notes": {
+    "rust": [
+      "enum error sendiri + impl Display + impl Error agar bisa pakai ? dan Box<dyn Error>.",
+      "map_err mengubah error std (ParseIntError) menjadi error domain.",
+      "? propagasi Err otomatis; let-else untuk Option dengan early return.",
+      "filter -> map -> collect lazy; fold untuk akumulator; find untuk elemen pertama.",
+      "matches! untuk uji pola singkat tanpa match besar."
+    ],
+    "cpp": [
+      "AppError enum Parse/Negative + variant Result mensimulasikan enum Result Rust.",
+      "parse memakai std::stoi/validation; addPositive meneruskan error dan negative.",
+      "Iterator pipeline diimplementasi dengan loop dan accumulator; output sama."
+    ],
+    "go": [
+      "AppError struct dan Result{Ok,Value,Err} mensimulasikan enum Result.",
+      "parse/addPositive mengembalikan error; debug memformat Ok/Err.",
+      "Iterator pipeline diimplementasi dengan loop dan accumulator; output sama."
+    ]
+  },
+  "na": {}
 }

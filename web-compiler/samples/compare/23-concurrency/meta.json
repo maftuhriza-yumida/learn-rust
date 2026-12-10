@@ -1,0 +1,34 @@
+{
+  "id": "compare/23-concurrency",
+  "title": "23 Concurrency",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Thread, channel, shared counter",
+  "level": 4,
+  "guide": {
+    "title": "Concurrency: thread dan shared state",
+    "steps": [
+      "1. Lihat hasil dari tiga worker.",
+      "2. Perhatikan counter bersama yang aman.",
+      "3. Bandingkan thread/goroutine di C++/Go."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Thread + mpsc mengirim hasil dari worker.",
+      "Arc<Mutex> melindungi counter bersama.",
+      "Hasil di-sort agar deterministik."
+    ],
+    "cpp": [
+      "std::thread dan mutex untuk results.",
+      "std::atomic untuk counter.",
+      "Sort hasil sebelum mencetak."
+    ],
+    "go": [
+      "Goroutine + channel untuk hasil.",
+      "sync.WaitGroup dan atomic untuk counter.",
+      "Sort sebelum mencetak."
+    ]
+  },
+  "na": {}
+}

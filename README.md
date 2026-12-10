@@ -35,13 +35,24 @@ cd web-compiler
 node server.js
 ```
 
-Buka `http://localhost:7878/`. Server menjalankan `rustc` lokal (127.0.0.1).
-Satu sample = satu folder `main.rs` + `meta.json`: 18 contoh inti di
-`web-compiler/samples/core/` dan 12 contoh modul 09 di `09-advanced/samples/`.
-Server membaca keduanya dan menyajikan `/api/samples` (satu fetch, tanpa data
-tertanam di HTML). Playground tidak memakai crate, jadi semua sample harus
-std-only. Konsep yang butuh crate (framework, database, dependency, package/
-library utuh) dipraktikkan di `10-final-app`.
+Buka `http://localhost:7878/`. Server menjalankan `rustc`, C++ (`g++`/`clang++` atau MSVC `cl.exe`), dan `go`
+lokal (127.0.0.1). Ada 54 sample: 18 inti di `web-compiler/samples/core/`,
+12 modul 09 di `09-advanced/samples/`, dan 24 contoh perbandingan di
+`web-compiler/samples/compare/`. Server membaca ketiganya dan menyajikan
+`/api/samples` (satu fetch, tanpa data tertanam di HTML). Playground tidak
+memakai crate, jadi semua sample harus std-only. Konsep yang butuh crate
+(framework, database, dependency, package/library utuh) dipraktikkan di
+`10-final-app`.
+
+Contoh perbandingan (24) ikut grup **Sample**; tidak ada menu Comparison terpisah.
+Setiap contoh membandingkan bahasa yang tersedia; bila ada padanan, output identik. Bila bahasa tidak punya pendekatan, UI menampilkan panel **N/A** dengan alasan (misal garbage collection: Go punya GC, Rust/C++ memakai ownership/RAII).
+C++ butuh `g++`/`clang++` atau MSVC `cl.exe`, Go butuh `go`, dan Rust butuh `rustc`; `/version`
+menunjukkan compiler mana saja yang aktif. Sidebar punya submenu level Base, Core to Advance,
+Advance; label tanpa nomor/jumlah. Semua 18 sample core yang topiknya sudah ada di perbandingan (Hello World, Loop & Vec,
+Ownership, Struct & impl, Traits, Trait Objects, Enum Data, Pattern Matching, Generics,
+Iterators, Smart Pointers, Match, Result, Closures, Custom Error, Operator Overloading,
+Concurrency, Lifetimes) tidak muncul di sidebar; API `/api/samples` tetap mengembalikan 54
+(36 unik di sidebar: 24 Sample + 12 Modul Lanjutan).
 
 ## Menjalankan modul 10 (aplikasi)
 

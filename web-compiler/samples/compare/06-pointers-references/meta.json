@@ -1,0 +1,33 @@
+{
+  "id": "compare/06-pointers-references",
+  "title": "06 Pointer & Referensi",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Reference vs pointer",
+  "guide": {
+    "title": "Reference dan pointer",
+    "steps": [
+      "1. Rust &x borrow, &mut x mutable borrow, *m dereference.",
+      "2. C++ int* p = &x; Go p := &x.",
+      "3. Perhatikan borrow checker mencegah conflict saat compile."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "&x reference immutable; &mut x mutable.",
+      "Borrow checker: tidak ada mutable borrow saat reference lain aktif.",
+      "*m = 20 mengubah nilai yang ditunjuk."
+    ],
+    "cpp": [
+      "int* p adalah pointer; &x mengambil alamat.",
+      "*p dereference dan bisa diubah.",
+      "Pointer bisa null atau dihitung; lebih rawan."
+    ],
+    "go": [
+      "&x pointer; *p dereference.",
+      "Pointer bisa nil; tidak ada pointer arithmetic.",
+      "GC mengelola memori yang ditunjuk."
+    ]
+  },
+  "na": {}
+}

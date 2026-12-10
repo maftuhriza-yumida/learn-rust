@@ -1,0 +1,34 @@
+{
+  "id": "compare/21-custom-error",
+  "title": "21 Custom Error",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Error kustom dan enum",
+  "level": 3,
+  "guide": {
+    "title": "Custom Error: enum dan Display",
+    "steps": [
+      "1. Lihat varian Parse dan ZeroDivisor.",
+      "2. Jalankan alur yang gagal dan berhasil.",
+      "3. Bandingkan representasi error di C++/Go."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "Enum AppError dengan data di varian Parse.",
+      "Implement Display/Error untuk pesan dan Debug.",
+      "Operator `?` meneruskan error."
+    ],
+    "cpp": [
+      "Struct AppError + enum Kind menggantikan enum Rust.",
+      "Fungsi debug/result membuat representasi Err.",
+      "std::stoi dengan try/catch untuk parsing."
+    ],
+    "go": [
+      "Struct AppError dengan Kind/Value.",
+      "Error interface dan Error().",
+      "strconv.Atoi untuk parsing."
+    ]
+  },
+  "na": {}
+}

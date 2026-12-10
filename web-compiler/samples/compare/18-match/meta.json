@@ -1,0 +1,34 @@
+{
+  "id": "compare/18-match",
+  "title": "18 Match",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Pemilihan nilai / match",
+  "level": 2,
+  "guide": {
+    "title": "Match: pemilihan nilai",
+    "steps": [
+      "1. Bandingkan nilai dengan pola.",
+      "2. Perhatikan arm `_` sebagai default.",
+      "3. Jalankan tiap tab; output harus sama."
+    ]
+  },
+  "notes": {
+    "rust": [
+      "match adalah ekspresi yang menghasilkan nilai.",
+      "Arm `_` menangani semua kasus lain.",
+      "Output sama seperti ternary di C++/Go."
+    ],
+    "cpp": [
+      "Tidak ada fitur match; pakai ternary atau if.",
+      "Bandingkan modulo dengan 0.",
+      "Cetak dengan iostream."
+    ],
+    "go": [
+      "Tidak ada fitur match; pakai if/else.",
+      "Nilai default bisa di-set sebelum if.",
+      "Gunakan fmt.Printf."
+    ]
+  },
+  "na": {}
+}

@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Extension trait: definisikan trait baru + impl untuk tipe (termasuk tipe asing) di crate kamu.",
-    "Boleh karena trait milik crate kamu (aturan orphan: trait atau tipe harus milikmu).",
-    "From/Into memberi konversi ergonomis; impl From otomatis memberi Into.",
-    "Tidak ada inheritance; reuse lewat trait default method, composition, atau extension trait.",
-    "Perhatikan impl StrExt for str: method tersedia di &str lewat auto-deref."
-  ]
+  "notes": {
+    "rust": [
+      "Extension trait: definisikan trait baru + impl untuk tipe (termasuk tipe asing) di crate kamu.",
+      "Boleh karena trait milik crate kamu (aturan orphan: trait atau tipe harus milikmu).",
+      "From/Into memberi konversi ergonomis; impl From otomatis memberi Into.",
+      "Tidak ada inheritance; reuse lewat trait default method, composition, atau extension trait.",
+      "Perhatikan impl StrExt for str: method tersedia di &str lewat auto-deref."
+    ],
+    "cpp": [
+      "Free functions shout/wordCount/isEven/squared menjadi 'extension' untuk tipe bawaan.",
+      "Wrapper dan Minutes memakai method/operator untuk API yang rapi.",
+      "fromU32/operator<< merepresentasikan From/Into dan Display."
+    ],
+    "go": [
+      "Functions dan method pada Wrapper/Minutes menjadi 'extension' yang setara.",
+      "FromU32 dan String() merepresentasikan From/Into dan Display.",
+      "Output dipakai fmt.Printf/Println; tidak ada trait extension."
+    ]
+  },
+  "na": {}
 }

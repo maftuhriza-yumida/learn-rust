@@ -1,0 +1,26 @@
+{
+  "id": "compare/09-garbage-collection",
+  "title": "09 Garbage Collection",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "GC vs ownership/RAII",
+  "guide": {
+    "title": "Garbage collection vs ownership/RAII",
+    "steps": [
+      "1. Go punya GC: objek yang tidak terpakai dibereskan otomatis.",
+      "2. Rust/C++ N/A: pakai ownership/drop atau RAII/smart pointer.",
+      "3. Jalankan Go; output total = 499500. Amati alokasi loop."
+    ]
+  },
+  "notes": {
+    "go": [
+      "make([]int, 100) di dalam loop; data tidak dipakai lagi.",
+      "GC otomatis; waktu pengumpulan tidak deterministik.",
+      "total menjumlahkan data[0] dari 0 sampai 999."
+    ]
+  },
+  "na": {
+    "rust": "Rust tidak mendukung garbage collector. Rust memakai kepemilikan/drop untuk membebaskan memori secara deterministik; bukan pendekatan GC.",
+    "cpp": "C++ tidak mendukung garbage collector. C++ memakai RAII/destructor/smart pointer; delete/free manual bila perlu."
+  }
+}

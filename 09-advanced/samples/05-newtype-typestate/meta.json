@@ -12,11 +12,24 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "Newtype struct Nilai(u32) mencegah salah tipe dan bisa menambah metode (mis. TaskId).",
-    "Typestate: state (New, Valid) dinyatakan oleh tipe generik, jadi urutan operasi dicek compile time.",
-    "Metode consume self (validate) dan menghasilkan tipe state berikutnya.",
-    "Invalid data tidak bisa dibangun: validasi terjadi sebelum tipe Valid ada.",
-    "PhantomData menyatakan state tanpa menyimpan data di memori."
-  ]
+  "notes": {
+    "rust": [
+      "Newtype struct Nilai(u32) mencegah salah tipe dan bisa menambah metode (mis. TaskId).",
+      "Typestate: state (New, Valid) dinyatakan oleh tipe generik, jadi urutan operasi dicek compile time.",
+      "Metode consume self (validate) dan menghasilkan tipe state berikutnya.",
+      "Invalid data tidak bisa dibangun: validasi terjadi sebelum tipe Valid ada.",
+      "PhantomData menyatakan state tanpa menyimpan data di memori."
+    ],
+    "cpp": [
+      "TaskNew dan TaskValid adalah tipe terpisah; validate/complete memindahkan state.",
+      "Title memvalidasi trim/kosong/ panjang; TaskId newtype terhadap unsigned long long.",
+      "Output menunjukkan state New -> Valid -> done."
+    ],
+    "go": [
+      "TaskNew/TaskValid adalah tipe terpisah; validate/complete memindahkan state.",
+      "strings.TrimSpace dan panjang > 100 meniru validasi Title.",
+      "Output menunjukkan state New -> Valid -> done."
+    ]
+  },
+  "na": {}
 }

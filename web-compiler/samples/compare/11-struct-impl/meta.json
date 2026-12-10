@@ -1,0 +1,35 @@
+{
+  "id": "compare/11-struct-impl",
+  "title": "11 Struct & impl (advanced)",
+  "group": "compare",
+  "groupLabel": "Comparison",
+  "topic": "Struct, methods, associated functions",
+  "level": 2,
+  "guide": {
+    "title": "Modul 06: Data Structures — comparison",
+    "steps": [
+      "Definisikan `struct` dengan field",
+      "Buat blok `impl` untuk metode",
+      "Gunakan `&self` untuk read-only, `&mut self` untuk modifikasi"
+    ]
+  },
+  "notes": {
+    "rust": [
+      "struct — tipe data dengan field bernama.",
+      "impl — blok metode; fn new() tanpa self = associated function.",
+      "&self = borrow immutable, &mut self = mutable, self = ambil kepemilikan.",
+      "Dua blok impl digabung compiler; #[derive(Debug)] menambah {:?}."
+    ],
+    "cpp": [
+      "struct dengan field bernama; static/new_/squareRect adalah associated function.",
+      "Metode value receiver `area` menghitung tanpa mengubah data.",
+      "Output debug disesuaikan dengan format Rust `{?:`."
+    ],
+    "go": [
+      "struct width/height; fungsi newRect/squareRect sebagai konstruktor.",
+      "Metode `area` dengan value receiver; `debug` mengembalikan string.",
+      "fmt.Printf memformat output seperti Rust {:?}."
+    ]
+  },
+  "na": {}
+}

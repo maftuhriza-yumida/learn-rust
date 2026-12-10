@@ -12,11 +12,22 @@
       "Ubah satu bagian kode, lalu jalankan ulang untuk membandingkan."
     ]
   },
-  "notes": [
-    "macro_rules! membuat macro deklaratif dengan metavariable ($x:expr, $name:ident).",
-    "Repetition ($($value:expr),*) mensuport n argumen; $(,)? menangani trailing comma.",
-    "stringify! menghasilkan tekanan source sebagai &str; ! menandai makro.",
-    "Macro diekspansi saat compile; bisa menghasilkan statement/ekspresi/block.",
-    "Proc macro (derive/attribute) ditulis di crate terpisah dan lebih kuat; contoh: serde derive."
-  ]
+  "notes": {
+    "rust": [
+      "macro_rules! membuat macro deklaratif dengan metavariable ($x:expr, $name:ident).",
+      "Repetition ($($value:expr),*) mensuport n argumen; $(,)? menangani trailing comma.",
+      "stringify! menghasilkan tekanan source sebagai &str; ! menandai makro.",
+      "Macro diekspansi saat compile; bisa menghasilkan statement/ekspresi/block.",
+      "Proc macro (derive/attribute) ditulis di crate terpisah dan lebih kuat; contoh: serde derive."
+    ],
+    "cpp": [
+      "Macro REPORT/MAKE_VEC/ASSERT_NOT_EMPTY/COUNT_AND_PRINT mensimulasikan macro_rules.",
+      "Stringizing #name dan __VA_ARGS__ menangani argumen berulang/kosong.",
+      "Output sama; Go tidak punya macro_rules."
+    ],
+    "go": []
+  },
+  "na": {
+    "go": "Go tidak mendukung macro_rules; gunakan code generation/generics untuk pola serupa."
+  }
 }
